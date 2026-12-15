@@ -1,15 +1,35 @@
 import { useEffect, useState } from 'react'
-import { LEARN, PRACTICE, byId } from './data/tasks.js'
-import StepPlayer from './components/StepPlayer.jsx'
-import Practice from './components/Practice.jsx'
-import Gnome, { GnomeFigure } from './components/Gnome.jsx'
-import Circuit from './components/Circuit.jsx'
-import Cheatsheet from './components/Cheatsheet.jsx'
+import { SUBJECTS, subjectById, sectionById } from './data/subjects.js'
+import GwiazdaSection from './sections/GwiazdaSection.jsx'
+import TrojkatSection from './sections/TrojkatSection.jsx'
+import HarmoniczneSection from './sections/HarmoniczneSection.jsx'
+import DiodyTranzystorySection from './sections/DiodyTranzystorySection.jsx'
+import LabElektronikaSection from './sections/LabElektronikaSection.jsx'
+import EgzaminSection from './sections/EgzaminSection.jsx'
+import MikroZaliczenieSection from './sections/MikroZaliczenieSection.jsx'
+import MetrologiaSection from './sections/MetrologiaSection.jsx'
+import { GnomeFigure } from './components/Gnome.jsx'
 import { Rich } from './components/MathText.jsx'
 
+// Komponenty działów – klucz: "<przedmiot>/<dział>".
+const SECTION_VIEWS = {
+  'elektrotechnika/gwiazda': GwiazdaSection,
+  'elektrotechnika/trojkat': TrojkatSection,
+  'elektrotechnika/harmoniczne': HarmoniczneSection,
+  'elektrotechnika/egzamin': EgzaminSection,
+  'elektronika/diody-tranzystory': DiodyTranzystorySection,
+  'elektronika/laboratorium': LabElektronikaSection,
+  'mikro/zaliczenie': MikroZaliczenieSection,
+  'metrologia/zaliczenie': MetrologiaSection,
+}
+
+// Stare adresy (sprzed podziału na przedmioty) prowadzą do działu gwiazda–gwiazda.
+const LEGACY = ['nauka', 'cwiczenia', 'rozw', 'sciaga']
+
 const parseHash = () => {
-  const h = (window.location.hash || '#/').slice(2).split('/')
-  return { page: h[0] || '', id: h[1] }
+  let h = (window.location.hash || '#/').slice(2).split('/').filter(Boolean)
+  if (LEGACY.includes(h[0])) h = ['elektrotechnika', 'gwiazda', ...h]
+  return { subject: h[0] || '', section: h[1] || '', page: h[2] || '', id: h[3] }
 }
 
 const PKEY = 'trojfaza-postep-v1'
@@ -21,124 +41,71 @@ const loadProgress = () => {
   }
 }
 
-const STEPS = [
-  ['Schemat', 'Czytamy dane, szukamy przewodu N, amperomierza i watomierza.'],
-  ['Źródła', '$E_B = E_A e^{-j120^\\circ}$, $E_C = E_A e^{-j240^\\circ}$'],
-  ['$U_N = 0$', 'Przewód N bez oporu (albo symetria) ⇒ $U = E$'],
-  ['Impedancje', '$Z = |Z|\\,e^{j\\varphi}$: R → 0°, L → +90°, C → −90°'],
-  ['Prądy', '$I = \\dfrac{U}{Z}$: moduły dzielimy, kąty odejmujemy'],
-  ['$I_N$', '$I_N = I_A + I_B + I_C$ – dodajemy w postaci $x + jy$'],
-  ['Amperomierz', 'Moduł prądu w jego przewodzie.'],
-  ['Watomierz', '$P = |U|\\,|I|\\cos(\\varphi_U - \\varphi_I)$'],
-]
+const nav = (...parts) => {
+  window.location.hash = '#/' + parts.filter(Boolean).join('/')
+}
 
-function Home({ go, progress }) {
-  const solved = PRACTICE.filter((t) => progress[t.id]).length
+function Portal() {
   return (
     <div className="home">
       <section className="hero card">
         <div className="hero-text">
-          <div className="eyebrow">Elektrotechnika · kolokwium</div>
-          <h1>Trójfaza gwiazda–gwiazda bez stresu</h1>
-          <p>
-            Generator i odbiornik w gwiazdę, przewód neutralny bez oporu (<Rich>U_N = 0</Rich>). Uczysz się jednego schematu
-            rozwiązania, który działa w każdym zadaniu – z wykresem wskazowym, amperomierzem i watomierzem.
-          </p>
-          <div className="hero-btns">
-            <button className="btn primary big" onClick={() => go('nauka')}>Ucz się z krasnalem ({LEARN.length} zadań)</button>
-            <button className="btn big" onClick={() => go('cwiczenia')}>Sprawdź się ({PRACTICE.length} zadań) · {solved}/{PRACTICE.length}</button>
-          </div>
+          <div className="eyebrow">Materiały do nauki</div>
+          <h1>Wybierz przedmiot</h1>
+          <p>Każdy przedmiot dzieli się na działy. W każdym dziale uczysz się krok po kroku z krasnalem, a potem sprawdzasz się w zadaniach.</p>
         </div>
         <div className="hero-gnome">
-          <Gnome
-            text="Jestem Omek! Przeprowadzę Cię przez każdy krok. Na kolokwium zawsze idziemy tą samą drogą – poznasz ją w 10 zadaniach, a potem sprawdzisz się w 10 kolejnych. Będą też liczby ujemne – nie bój się minusów!"
-            mood="happy"
-            size={120}
-          />
+          <GnomeFigure size={110} mood="happy" />
         </div>
       </section>
+      <div className="subject-grid">
+        {SUBJECTS.map((s) => (
+          <button key={s.id} className="card subject-card" onClick={() => nav(s.id)}>
+            <span className="subject-icon" aria-hidden="true">{s.icon}</span>
+            <h2>{s.name}</h2>
+            <p className="small muted">{s.desc}</p>
+            <span className="tag">
+              {s.sections.filter((x) => x.ready).length
+                ? `działy: ${s.sections.filter((x) => x.ready).length}`
+                : 'w przygotowaniu'}
+            </span>
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
 
-      <section>
-        <h2 className="section-title">Schemat rozwiązania – zawsze ten sam</h2>
-        <ol className="recipe">
-          {STEPS.map(([t, d], k) => (
-            <li key={t} className="card">
-              <span className="recipe-n">{k}</span>
-              <strong><Rich>{t}</Rich></strong>
-              <span className="small"><Rich>{d}</Rich></span>
-            </li>
+function SubjectPage({ subject }) {
+  return (
+    <div>
+      <h2 className="section-title">{subject.name}</h2>
+      {subject.sections.length === 0 ? (
+        <div className="card empty">
+          <span className="subject-icon" aria-hidden="true">{subject.icon}</span>
+          <h3>Tu wkrótce pojawią się materiały</h3>
+          <p className="muted small">Przedmiot jest dodany, działy i zadania zostaną uzupełnione.</p>
+          <button className="btn small" onClick={() => nav('')}>← Wszystkie przedmioty</button>
+        </div>
+      ) : (
+        <div className="grid">
+          {subject.sections.map((d, k) => (
+            <button
+              key={d.id}
+              className={'card task-card' + (d.ready ? '' : ' soon')}
+              disabled={!d.ready}
+              onClick={() => nav(subject.id, d.id)}
+            >
+              <div className="task-top">
+                <span className="pill">{k + 1}</span>
+                {!d.ready && <span className="tag">wkrótce</span>}
+              </div>
+              <h3>{d.name}</h3>
+              <p className="small muted"><Rich>{d.desc}</Rich></p>
+            </button>
           ))}
-        </ol>
-        <p className="muted small center"><Rich>{'Wykres wskazowy rysujemy równolegle: najpierw napięcia E, potem prądy, na końcu I_N i napięcie watomierza.'}</Rich></p>
-      </section>
-
-      <section className="two">
-        <div className="card">
-          <h3>Najtrudniejsze: watomierz</h3>
-          <p className="small">
-            Cewka prądowa mówi, <b>jaki prąd</b> bierzemy. Cewka napięciowa mówi, <b>jakie napięcie</b>: między przewodem a N to
-            napięcie fazowe, między dwoma przewodami – międzyfazowe (<Rich>{'$U_{AB} = U_A - U_B$'}</Rich>, √3 razy większe). Kąt to
-            różnica kątów napięcia i prądu.
-          </p>
-          <button className="btn small" onClick={() => go('sciaga')}>Zobacz ściągę →</button>
         </div>
-        <div className="card">
-          <h3>Kalkulator a „cos + j·sin”</h3>
-          <p className="small">
-            Na kolokwium możesz liczyć kalkulatorem w trybie liczb zespolonych. Rozpisywanie na cos i j·sin, jak na tablicy, zostawiamy
-            jako ciekawostkę – znajdziesz ją w kroku z prądem <Rich>I_N</Rich>.
-          </p>
-        </div>
-      </section>
-    </div>
-  )
-}
-
-function LearnList({ go }) {
-  return (
-    <div>
-      <h2 className="section-title">Zadania z opracowaniem</h2>
-      <p className="muted center">Każde zadanie krok po kroku: krasnal tłumaczy, wzory się liczą, a wykres rysuje się na bieżąco.</p>
-      <div className="grid">
-        {LEARN.map((t, k) => (
-          <button key={t.id} className="card task-card" onClick={() => go('nauka', t.id)}>
-            <div className="task-top">
-              <span className="pill">{k + 1}</span>
-              <span className="tag"><Rich>{t.tag}</Rich></span>
-            </div>
-            <h3><Rich>{t.title}</Rich></h3>
-            <p className="small muted"><Rich>{t.intro}</Rich></p>
-            <div className="mini-circuit"><Circuit task={t} /></div>
-          </button>
-        ))}
-      </div>
-    </div>
-  )
-}
-
-function PracticeList({ go, progress, reset }) {
-  return (
-    <div>
-      <h2 className="section-title">Zadania do samodzielnego rozwiązania</h2>
-      <p className="muted center">
-        Wpisz wyniki (liczby zespolone w dowolnej postaci). Krasnal powie, co jest nie tak – np. czy pomylił się kąt, czy moduł.
-      </p>
-      <div className="grid">
-        {PRACTICE.map((t, k) => (
-          <button key={t.id} className={'card task-card' + (progress[t.id] ? ' solved' : '')} onClick={() => go('cwiczenia', t.id)}>
-            <div className="task-top">
-              <span className="pill">{k + 1}</span>
-              <span className="tag">{'★'.repeat(t.level)}{'☆'.repeat(3 - t.level)}</span>
-              {progress[t.id] && <span className="tag ok">rozwiązane ✓</span>}
-            </div>
-            <h3><Rich>{t.title}</Rich></h3>
-            <div className="mini-circuit"><Circuit task={t} /></div>
-          </button>
-        ))}
-      </div>
-      <p className="center">
-        <button className="btn ghost small" onClick={reset}>Wyzeruj postęp</button>
-      </p>
+      )}
     </div>
   )
 }
@@ -156,9 +123,6 @@ export default function App() {
     return () => window.removeEventListener('hashchange', f)
   }, [])
 
-  const go = (page, id) => {
-    window.location.hash = '#/' + page + (id ? '/' + id : '')
-  }
   const save = (p) => {
     setProgress(p)
     try {
@@ -168,47 +132,51 @@ export default function App() {
     }
   }
 
-  const { page, id } = route
+  const subject = subjectById(route.subject)
+  const section = sectionById(subject, route.section)
+  const View = section && SECTION_VIEWS[`${subject.id}/${section.id}`]
+
   let body
-  if (page === 'nauka' && id && byId(id)) {
-    body = <StepPlayer task={byId(id)} onExit={() => go('nauka')} />
-  } else if (page === 'nauka') {
-    body = <LearnList go={go} />
-  } else if (page === 'cwiczenia' && id && byId(id)) {
+  if (View) {
     body = (
-      <Practice
-        key={id}
-        task={byId(id)}
-        onExit={() => go('cwiczenia')}
-        onSolved={(tid) => save({ ...progress, [tid]: true })}
-        onShowSolution={(tid) => go('rozw', tid)}
+      <View
+        page={route.page}
+        id={route.id}
+        go={(page, id) => nav(subject.id, section.id, page, id)}
+        progress={progress}
+        save={save}
       />
     )
-  } else if (page === 'cwiczenia') {
-    body = <PracticeList go={go} progress={progress} reset={() => save({})} />
-  } else if (page === 'rozw' && id && byId(id)) {
-    body = <StepPlayer task={byId(id)} onExit={() => go('cwiczenia', id)} exitLabel="← Wróć do zadania" />
-  } else if (page === 'sciaga') {
-    body = <Cheatsheet />
+  } else if (subject) {
+    body = <SubjectPage subject={subject} />
   } else {
-    body = <Home go={go} progress={progress} />
+    body = <Portal />
   }
 
   return (
     <div className="app">
       <header className="topbar">
-        <button className="brand" onClick={() => go('')}>
+        <button className="brand" onClick={() => nav('')}>
           <GnomeFigure size={30} mood="talk" />
-          <span>Trójfaza<b>Y–Y</b></span>
+          <span><b>elektrotechnika</b>.czest.pl</span>
         </button>
         <nav>
-          <button className={page === 'nauka' ? 'on' : ''} onClick={() => go('nauka')}>Nauka</button>
-          <button className={page === 'cwiczenia' || page === 'rozw' ? 'on' : ''} onClick={() => go('cwiczenia')}>Ćwiczenia</button>
-          <button className={page === 'sciaga' ? 'on' : ''} onClick={() => go('sciaga')}>Ściąga</button>
+          {SUBJECTS.map((s) => (
+            <button key={s.id} className={subject?.id === s.id ? 'on' : ''} onClick={() => nav(s.id)}>
+              {s.short}
+            </button>
+          ))}
         </nav>
       </header>
+      {subject && (
+        <div className="crumbs small">
+          <button onClick={() => nav('')}>Przedmioty</button> ›{' '}
+          <button onClick={() => nav(subject.id)}>{subject.name}</button>
+          {View && <> › <span>{section.name}</span></>}
+        </div>
+      )}
       <main>{body}</main>
-      <footer className="muted small"><Rich>{'Układy trójfazowe: generator i odbiornik w gwiazdę, U_N = 0 · materiały do nauki do kolokwium'}</Rich></footer>
+      <footer className="muted small">Materiały do nauki · Elektrotechnika · Podstawy elektroniki · Technika mikroprocesorowa</footer>
     </div>
   )
 }

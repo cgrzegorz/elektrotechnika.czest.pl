@@ -7,7 +7,7 @@ import { abs, arg, add, RAD, fmtNum, fmtDeg } from '../lib/complex.js'
  * arcs: [{ id, a1, a2, r, label, color }]  – kąty w stopniach
  * Napięcia i prądy mają osobne skale (jak na tablicy).
  */
-export default function Phasor({ vectors = [], arcs = [], size = 380, caption }) {
+export default function Phasor({ vectors = [], arcs = [], size = 380, caption, scale: fixed, noScale = false }) {
   const cx = size / 2
   const cy = size / 2
   const R = size * 0.4
@@ -19,8 +19,9 @@ export default function Phasor({ vectors = [], arcs = [], size = 380, caption })
   // Skale dobrane tak, by jedna działka siatki odpowiadała „okrągłej” wartości.
   const DIV = 6 // liczba działek na promieniu R
   const d = R / DIV
-  const stepU = niceStep(maxU / DIV)
-  const stepI = niceStep(maxI / (DIV * (hasU ? 0.8 : 1)))
+  // `fixed` = { U, I } – stała skala dla całego zadania (żeby kratki nie „skakały” między krokami)
+  const stepU = fixed?.U || niceStep(maxU / DIV)
+  const stepI = fixed?.I || niceStep(maxI / (DIV * (hasU ? 0.8 : 1)))
   const sU = d / stepU
   const sI = d / stepI
   const sc = (kind) => (kind === 'U' ? sU : sI)
@@ -90,8 +91,9 @@ export default function Phasor({ vectors = [], arcs = [], size = 380, caption })
           const ay = y1 - h * Math.sin(ang)
           const px = Math.sin(ang) * h * 0.45
           const py = -Math.cos(ang) * h * 0.45
-          const lx = x1 + 14 * Math.cos(ang)
-          const ly = y1 + 14 * Math.sin(ang)
+          // labelMid: podpis w połowie boku, odsunięty na zewnątrz (dla trójkąta napięć)
+          const lx = v.labelMid ? (x0 + x1) / 2 - 16 * Math.sin(ang) : x1 + 14 * Math.cos(ang)
+          const ly = v.labelMid ? (y0 + y1) / 2 + 16 * Math.cos(ang) + 4 : y1 + 14 * Math.sin(ang)
           const w = v.width || (v.kind === 'U' ? 2.6 : 2)
           const tip = `${fmtNum(abs(v.z))}·e^(j${fmtDeg(arg(v.z))})`
           return (
@@ -122,20 +124,34 @@ export default function Phasor({ vectors = [], arcs = [], size = 380, caption })
         })}
       </svg>
       <figcaption className="ph-scale">
-        Skala (1 kratka): {hasU && <span>napięcia <b>{fmtNum(stepU)} V</b></span>}
-        {hasU && hasI && ' · '}
-        {hasI && <span>prądy <b>{fmtNum(stepI)} A</b></span>}
+        {!noScale && (
+          <>
+            Skala (1 kratka): {hasU && <span>napięcia <b>{fmtNum(stepU)} V</b></span>}
+            {hasU && hasI && ' · '}
+            {hasI && <span>prądy <b>{fmtNum(stepI)} A</b></span>}
+          </>
+        )}
         {caption && <div>{caption}</div>}
       </figcaption>
     </figure>
   )
 }
 
+/** Skala (wartość jednej kratki) dobrana do zestawu wektorów – ta sama, której używa wykres. */
+export function phasorScale(vectors, { hand = false } = {}) {
+  const reach = (v) => abs(add(v.from || { re: 0, im: 0 }, v.z))
+  const mx = (k) => Math.max(1e-9, ...vectors.filter((v) => v.kind === k).map((v) => Math.max(abs(v.z), reach(v))))
+  const hasU = vectors.some((v) => v.kind === 'U')
+  // hand: tylko „kartkowe” skale 1, 2, 2,5, 5 × 10^n – łatwo liczyć kratki w zeszycie
+  const st = (x) => niceStep(x, hand ? [1, 2, 2.5, 5, 10] : undefined)
+  return { U: st(mx('U') / 6), I: st(mx('I') / (6 * (hasU ? 0.8 : 1))) }
+}
+
 /** Najbliższy „okrągły” krok ≥ x: 1, 2, 2,5, 5 × 10^n */
-function niceStep(x) {
+export function niceStep(x, ms = [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10]) {
   if (!(x > 0)) return 1
   const p = Math.pow(10, Math.floor(Math.log10(x)))
-  for (const m of [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10]) if (m * p >= x - 1e-12) return m * p
+  for (const m of ms) if (m * p >= x - 1e-12) return m * p
   return 10 * p
 }
 

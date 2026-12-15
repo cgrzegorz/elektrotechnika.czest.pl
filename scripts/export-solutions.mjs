@@ -1,4 +1,4 @@
-// Generuje ROZWIAZANIA.md ze wszystkimi zadaniami i wynikami – z tego samego silnika co aplikacja.
+// Generuje rozwiazania/elektrotechnika/gwiazda-gwiazda.md ze wszystkimi zadaniami i wynikami – z tego samego silnika co aplikacja.
 // Uruchom: npm run solutions
 import { writeFileSync } from 'node:fs'
 import { LEARN, PRACTICE } from '../src/data/tasks.js'
@@ -98,5 +98,5 @@ out.push('## Część 2 – zadania do samodzielnego rozwiązania')
 out.push('')
 PRACTICE.forEach((task, i) => out.push(taskMd(task, i, 'P')))
 
-writeFileSync(new URL('../ROZWIAZANIA.md', import.meta.url), out.join('\n'))
-console.log('Zapisano ROZWIAZANIA.md')
+writeFileSync(new URL('../rozwiazania/elektrotechnika/gwiazda-gwiazda.md', import.meta.url), out.join('\n'))
+console.log('Zapisano rozwiazania/elektrotechnika/gwiazda-gwiazda.md')

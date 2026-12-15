@@ -5,11 +5,12 @@ import Phasor from './Phasor.jsx'
 import { Rich } from './MathText.jsx'
 import { buildSteps } from '../lib/steps.jsx'
 
-export default function StepPlayer({ task, onExit, exitLabel = '← Lista zadań' }) {
-  const { steps } = useMemo(() => buildSteps(task), [task])
+export default function StepPlayer({ task, onExit, exitLabel = '← Lista zadań', build = buildSteps, CircuitView = Circuit, eyebrow }) {
+  const { steps } = useMemo(() => build(task), [task, build])
   const [i, setI] = useState(0)
   const [showCur, setShowCur] = useState(false)
-  const st = steps[i]
+  // Po zmianie zadania (np. z 9 kroków na 7) indeks może przez chwilę wychodzić poza listę.
+  const st = steps[Math.min(i, steps.length - 1)]
 
   useEffect(() => {
     setI(0)
@@ -30,7 +31,7 @@ export default function StepPlayer({ task, onExit, exitLabel = '← Lista zadań
       <div className="player-head">
         <button className="btn ghost" onClick={onExit}>{exitLabel}</button>
         <div>
-          <div className="eyebrow">{task.id.startsWith('L') ? 'Zadanie z opracowaniem' : 'Rozwiązanie zadania'} · {task.id}</div>
+          <div className="eyebrow">{eyebrow || (task.id.startsWith('L') ? 'Zadanie z opracowaniem' : 'Rozwiązanie zadania')} · {task.id}</div>
           <h2><Rich>{task.title}</Rich></h2>
         </div>
       </div>
@@ -62,7 +63,7 @@ export default function StepPlayer({ task, onExit, exitLabel = '← Lista zadań
           {st.curiosity && (
             <div className="curio">
               <button className="btn small" onClick={() => setShowCur((v) => !v)}>
-                {showCur ? '▾' : '▸'} Ciekawostka: jak liczy prowadząca (cos + j·sin)
+                {showCur ? '▾' : '▸'} {st.curiosityLabel || 'Ciekawostka: jak liczy prowadząca (cos + j·sin)'}
               </button>
               {showCur && <div className="curio-body">{st.curiosity}</div>}
             </div>
@@ -81,16 +82,23 @@ export default function StepPlayer({ task, onExit, exitLabel = '← Lista zadań
         <aside className="side">
           <div className="card">
             <div className="card-title">Schemat</div>
-            <Circuit task={task} highlight={st.highlight} />
+            <CircuitView task={task} highlight={st.highlight} view={st.view} />
           </div>
           <div className="card">
-            <div className="card-title">Wykres wskazowy</div>
-            {st.diagram.vectors.length ? (
-              <Phasor vectors={st.diagram.vectors} arcs={st.diagram.arcs} />
+            <div className="card-title">{st.sideTitle || 'Wykres wskazowy'}</div>
+            {st.side ? (
+              st.side
+            ) : st.diagram.vectors.length ? (
+              <Phasor vectors={st.diagram.vectors} arcs={st.diagram.arcs} scale={st.diagram.scale} />
             ) : (
-              <p className="muted small empty-diagram">Wykres zaczniemy rysować w kroku 1 – od napięć źródeł.</p>
+              <p className="muted small empty-diagram">{st.diagram.empty || 'Wykres zaczniemy rysować w kroku 1 – od napięć źródeł.'}</p>
             )}
-            <p className="legend small muted">Napięcia – długie strzałki, prądy – krótsze (inna skala). Najedź na strzałkę, żeby zobaczyć wartość.</p>
+            {st.drawing && (
+              <div className="drawhow small">
+                <strong>✏️ Na kartce:</strong> <Rich>{st.drawing}</Rich>
+              </div>
+            )}
+            {!st.side && <p className="legend small muted">Napięcia – długie strzałki, prądy – krótsze (inna skala). Najedź na strzałkę, żeby zobaczyć wartość.</p>}
           </div>
         </aside>
       </div>

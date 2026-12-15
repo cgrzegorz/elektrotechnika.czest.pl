@@ -29,11 +29,12 @@ export function Tex({ children, tex, display = false, className = '' }) {
 //   I_A, U_{AB}  – symbol z indeksem (składany przez KaTeX)
 //   e^{j90°}     – wykładnik
 //   **tekst**    – pogrubienie
-const RE = /\$([^$]+)\$|\*\*([^*]+)\*\*|([A-Za-zψφ])_\{([^}]+)\}|([A-Za-zψφ])_([A-Za-z0-9']+)|e\^\{([^}]+)\}/g
+const RE = /\$([^$]+)\$|\*\*([^*]+)\*\*|([A-Za-zψφπαβ])_\{([^}]+)\}|([A-Za-zψφπαβ])_([A-Za-z0-9'π]+)|e\^\{([^}]+)\}/g
 
 const symTex = (b, s) => {
-  const base = b === 'ψ' ? '\\psi' : b === 'φ' ? '\\varphi' : b
-  const sub = s.replace(/'/g, '^{\\prime}')
+  const GREEK = { ψ: '\\psi', φ: '\\varphi', π: '\\pi', α: '\\alpha', β: '\\beta' }
+  const base = GREEK[b] || b
+  const sub = s.replace(/'/g, '^{\\prime}').replace(/π/g, '\\pi ')
   return `${base}_{${/^[A-Z0-9]+$/.test(s) ? `\\mathrm{${sub}}` : sub}}`
 }
 
@@ -47,7 +48,7 @@ export function richUnits(str) {
     for (const ch of str.slice(last, m.index)) units.push(ch)
     const k = 'r' + m.index
     if (m[1] !== undefined) units.push(<Tex key={k}>{m[1]}</Tex>)
-    else if (m[2] !== undefined) units.push(<b key={k}>{m[2]}</b>)
+    else if (m[2] !== undefined) units.push(<b key={k}><Rich>{m[2]}</Rich></b>)
     else if (m[3] !== undefined) units.push(<Tex key={k}>{symTex(m[3], m[4])}</Tex>)
     else if (m[5] !== undefined) units.push(<Tex key={k}>{symTex(m[5], m[6])}</Tex>)
     else units.push(<Tex key={k}>{`e^{${m[7].replace(/°/g, '^\\circ').replace(/−/g, '-')}}`}</Tex>)

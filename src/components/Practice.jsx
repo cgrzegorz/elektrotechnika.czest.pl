@@ -9,8 +9,41 @@ import { PH, wattVoltName } from '../lib/solver.js'
 
 const where = (x) => (x === 'N' ? 'w przewodzie neutralnym' : `w przewodzie fazy ${x}`)
 
-export default function Practice({ task, onExit, onSolved, onShowSolution }) {
-  const { fields, sol } = useMemo(() => practiceFields(task), [task])
+// Silnik dla działu gwiazda–gwiazda. Inne działy podają własny obiekt `engine` o tych samych polach.
+function StarStatement({ task }) {
+  const vn = wattVoltName(task.watt)
+  return (
+    <p>
+      Dla podanego obwodu oblicz rozpływ prądów, wskazania przyrządów i narysuj wykres wskazowy.{' '}
+      <Rich>{task.EAtext}</Rich>,{' '}
+      {PH.map((p, k) => (
+        <span key={p}>
+          {k ? ', ' : ''}faza {p}: <Rich>{task.Ztext[p]}</Rich>
+        </span>
+      ))}
+      . {task.neutral ? 'Przewód neutralny bez impedancji.' : 'Brak przewodu neutralnego.'} Amperomierz {where(task.ammeter)}. Watomierz:
+      prąd <Rich>{`I_${task.watt.i}`}</Rich>, napięcie <Rich>{task.watt.u[1] === 'N' ? `U_${vn}` : `U_{${vn}}`}</Rich>.
+    </p>
+  )
+}
+
+export const STAR_ENGINE = {
+  fields: practiceFields,
+  check: checkField,
+  Circuit,
+  Statement: StarStatement,
+  finalVectors: (sol) => [
+    ...PH.map((p) => ({ id: 'E' + p, z: sol.E[p], kind: 'U', label: 'E,U', sub: p, color: PHASE_COLOR[p] })),
+    ...PH.map((p) => ({ id: 'I' + p, z: sol.I[p], kind: 'I', label: 'I', sub: p, color: PHASE_COLOR[p], width: 2.2 })),
+    ...(Math.hypot(sol.IN.re, sol.IN.im) > 1e-6 ? [{ id: 'IN', z: sol.IN, kind: 'I', label: 'I', sub: 'N', color: PHASE_COLOR.N, width: 2.8 }] : []),
+  ],
+  startTex: (sol) => `E_{\\mathrm A} = ${tpol(sol.E.A, { unit: 'V' })}`,
+}
+
+export default function Practice({ task, onExit, onSolved, onShowSolution, engine = STAR_ENGINE }) {
+  const { fields, sol } = useMemo(() => engine.fields(task), [task, engine])
+  const CircuitView = engine.Circuit
+  const Statement = engine.Statement
   const [vals, setVals] = useState({})
   const [res, setRes] = useState({})
   const [hintFor, setHintFor] = useState(null)
@@ -26,13 +59,13 @@ export default function Practice({ task, onExit, onSolved, onShowSolution }) {
     let ok = 0
     let firstBad = null
     for (const f of fields) {
-      r[f.key] = checkField(f, vals[f.key], task, sol)
+      r[f.key] = engine.check(f, vals[f.key], task, sol)
       if (r[f.key].status === 'ok') ok++
       else if (!firstBad && r[f.key].status !== 'empty') firstBad = { f, r: r[f.key] }
     }
     setRes(r)
     if (ok === fields.length) {
-      setGnome({ text: 'Wszystko się zgadza! Brawo! Spójrz jeszcze na wykres wskazowy poniżej – tak powinien wyglądać Twój rysunek.', mood: 'happy' })
+      setGnome({ text: engine.successText || 'Wszystko się zgadza! Brawo! Spójrz jeszcze na wykres wskazowy poniżej – tak powinien wyglądać Twój rysunek.', mood: 'happy' })
       onSolved(task.id)
     } else if (firstBad) {
       setGnome({ text: `${firstBad.f.label}: ${firstBad.r.msg}`, mood: 'warn' })
@@ -45,8 +78,6 @@ export default function Practice({ task, onExit, onSolved, onShowSolution }) {
     setHintFor(f.key)
     setGnome({ text: `${f.label}: ${f.hint}`, mood: 'think' })
   }
-
-  const vn = wattVoltName(task.watt)
 
   return (
     <div className="player">
@@ -62,17 +93,7 @@ export default function Practice({ task, onExit, onSolved, onShowSolution }) {
         <section className="card step-card">
           <Gnome text={gnome.text} mood={gnome.mood} />
           <div className="task-text">
-            <p>
-              Dla podanego obwodu oblicz rozpływ prądów, wskazania przyrządów i narysuj wykres wskazowy.{' '}
-              <Rich>{task.EAtext}</Rich>,{' '}
-              {PH.map((p, k) => (
-                <span key={p}>
-                  {k ? ', ' : ''}faza {p}: <Rich>{task.Ztext[p]}</Rich>
-                </span>
-              ))}
-              . {task.neutral ? 'Przewód neutralny bez impedancji.' : 'Brak przewodu neutralnego.'} Amperomierz {where(task.ammeter)}. Watomierz:
-              prąd <Rich>{`I_${task.watt.i}`}</Rich>, napięcie <Rich>{task.watt.u[1] === 'N' ? `U_${vn}` : `U_{${vn}}`}</Rich>.
-            </p>
+            <Statement task={task} />
           </div>
 
           <div className="fields">
@@ -115,25 +136,17 @@ export default function Practice({ task, onExit, onSolved, onShowSolution }) {
         <aside className="side">
           <div className="card">
             <div className="card-title">Schemat</div>
-            <Circuit task={task} highlight={allOk ? [] : ['amm', 'watt']} />
+            <CircuitView task={task} highlight={allOk ? [] : ['amm', 'watt', 'volt']} />
           </div>
           <div className="card">
-            <div className="card-title">Wykres wskazowy</div>
+            <div className="card-title">{engine.finalTitle || 'Wykres wskazowy'}</div>
             {allOk ? (
-              <Phasor
-                vectors={[
-                  ...PH.map((p) => ({ id: 'E' + p, z: sol.E[p], kind: 'U', label: 'E,U', sub: p, color: PHASE_COLOR[p] })),
-                  ...PH.map((p) => ({ id: 'I' + p, z: sol.I[p], kind: 'I', label: 'I', sub: p, color: PHASE_COLOR[p], width: 2.2 })),
-                  ...(Math.hypot(sol.IN.re, sol.IN.im) > 1e-6
-                    ? [{ id: 'IN', z: sol.IN, kind: 'I', label: 'I', sub: 'N', color: PHASE_COLOR.N, width: 2.8 }]
-                    : []),
-                ]}
-              />
+              engine.Final ? <engine.Final sol={sol} task={task} /> : <Phasor vectors={engine.finalVectors(sol)} />
             ) : (
               <div className="locked">
                 <p>🔒 Wykres odblokuje się, gdy wszystkie wyniki będą poprawne.</p>
                 <p className="small muted">
-                  Narysuj go najpierw sam na kartce – zacznij od <Tex>{`E_{\\mathrm A} = ${tpol(sol.E.A, { unit: 'V' })}`}</Tex>.
+                  {engine.lockedHint || 'Narysuj go najpierw sam na kartce – zacznij od'} <Tex>{engine.startTex(sol)}</Tex>.
                 </p>
               </div>
             )}

@@ -22,3 +22,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Materiały źródłowe z zajęć (duże pliki, nie są potrzebne do zbudowania aplikacji)
+/Materialy_wzorcowe/
+/Metrologia/*
+!/Metrologia/NOTATKI_ze_slajdow.md
+/elektronika/
+/mikrokontrolery/

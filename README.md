@@ -1,1 +1,1 @@
-# EwaEloktr
+# elektrotechnika.czest.pl
