@@ -122,7 +122,7 @@ export function GnomeFigure({ mood = 'talk', talking = false, size = 120 }) {
 }
 
 /** Krasnal z dymkiem – tekst „pisze się” jak w rozmowie. Klik w dymek pokazuje całość. */
-export default function Gnome({ text, mood = 'talk', size = 110, speed = 16, compact = false }) {
+export default function Gnome({ text, mood = 'talk', size = 110, speed = 16, compact = false, Figure = GnomeFigure, name = 'Omek' }) {
   const units = useMemo(() => richUnits(text || ''), [text])
   const [n, setN] = useState(0)
 
@@ -150,8 +150,8 @@ export default function Gnome({ text, mood = 'talk', size = 110, speed = 16, com
   return (
     <div className={`gnome-row ${compact ? 'compact' : ''}`}>
       <div className="gnome-figure">
-        <GnomeFigure mood={mood} talking={talking} size={size} />
-        <div className="gnome-name">Omek</div>
+        <Figure mood={mood} talking={talking} size={size} />
+        <div className="gnome-name">{name}</div>
       </div>
       <div
         className={`bubble mood-${mood}`}

@@ -1,5 +1,9 @@
 import { createContext, useContext, useMemo, useState } from 'react'
 import * as DT from '../data/elektronika/diodyTranzystory.js'
+import { TELE, DICT, shortFor } from '../data/elektronika/teletubis.js'
+import Kropek from '../components/elektronika/Kropek.jsx'
+import Ekipa from '../components/elektronika/Ekipa.jsx'
+import Water from '../components/elektronika/Water.jsx'
 import Gnome, { GnomeFigure } from '../components/Gnome.jsx'
 import { Rich, Tex } from '../components/MathText.jsx'
 import Schem, { Symbols } from '../components/elektronika/Schem.jsx'
@@ -18,6 +22,39 @@ const loadP = (key) => {
   } catch {
     return { tasks: {}, quizBest: 0, read: {} }
   }
+}
+
+// Tryb Idioty (w kodzie: tele) – jeden przełącznik dla obu działów elektroniki, zapamiętany w przeglądarce.
+const TELE_KEY = 'elektronika-teletubis'
+const loadTele = () => {
+  try {
+    return localStorage.getItem(TELE_KEY) === '1'
+  } catch {
+    return false
+  }
+}
+
+function TeleSwitch({ on, toggle }) {
+  return (
+    <button type="button" role="switch" aria-checked={on} className="tele-switch" onClick={toggle}>
+      <Kropek size={36} />
+      <span className="knob" aria-hidden="true" />
+      <span><b>Tryb Idioty</b> <span className="small muted">{on ? 'włączony: wszystko na wodzie' : 'nic nie rozumiesz? Włącz!'}</span></span>
+    </button>
+  )
+}
+
+/** Przypominajka „na wodzie” przy pytaniu lub zadaniu (tylko w trybie Idioty). */
+function TeleHint({ item }) {
+  const { tele } = useD()
+  const text = tele && shortFor(item)
+  if (!text) return null
+  return (
+    <details className="tele-hint">
+      <summary>💧 Przypomnij mi to na wodzie</summary>
+      <Rich>{text}</Rich>
+    </details>
+  )
 }
 
 const TABS = [
@@ -71,6 +108,15 @@ export function Block({ b }) {
   if (b.hybrid) return <HybridPi />
   if (b.mosss) return <MosSmallSignal />
   if (b.opamp) return <OpAmp which={b.opamp} />
+  if (b.water) return <Water which={b.water} />
+  if (b.ask) {
+    return (
+      <details className="tele-hint">
+        <summary>Sprawdź się: <Rich>{b.ask[0]}</Rich></summary>
+        <Rich>{b.ask[1]}</Rich>
+      </details>
+    )
+  }
   if (b.trap) return <div className="trap"><b>Uwaga! </b><Rich>{b.trap}</Rich></div>
   if (b.zal) return <div className="zal"><span className="zal-tag">na zaliczenie</span> <Rich>{b.zal}</Rich></div>
   if (b.flow) {
@@ -105,7 +151,7 @@ export function Block({ b }) {
 }
 
 function TheoryList({ go, prog }) {
-  const { THEORY, theoryIntro } = useD()
+  const { THEORY, theoryIntro, tele } = useD()
   return (
     <div>
       <h2 className="section-title">Teoria</h2>
@@ -119,7 +165,7 @@ function TheoryList({ go, prog }) {
               {prog.read[c.id] && <span className="tag ok">przeczytane ✓</span>}
             </div>
             <h3>{c.title}</h3>
-            <p className="small muted"><Rich>{c.gnome}</Rich></p>
+            <p className="small muted"><Rich>{(tele && TELE[c.id]?.gnome) || c.gnome}</Rich></p>
           </button>
         ))}
       </div>
@@ -128,7 +174,8 @@ function TheoryList({ go, prog }) {
 }
 
 function Chapter({ ch, go, markRead }) {
-  const { THEORY } = useD()
+  const { THEORY, tele } = useD()
+  const easy = tele && TELE[ch.id]
   const k = THEORY.indexOf(ch)
   const prev = THEORY[k - 1]
   const next = THEORY[k + 1]
@@ -138,10 +185,27 @@ function Chapter({ ch, go, markRead }) {
         <button className="btn ghost" onClick={() => go('teoria')}>← Rozdziały</button>
         <h2>{k + 1}. {ch.title}</h2>
       </div>
-      <div className="card chapter-body">
-        <Gnome text={ch.gnome} mood={ch.star ? 'warn' : 'talk'} compact />
-        {ch.blocks.map((b, i) => <Block key={i} b={b} />)}
-      </div>
+      {easy ? (
+        <>
+          <div className="card chapter-body tele-body">
+            <Gnome text={easy.gnome} mood="happy" compact Figure={Kropek} name="Kropek" />
+            <details className="tele-hint">
+              <summary>💧 Słowniczek: co jest czym w wodzie</summary>
+              <Block b={DICT} />
+            </details>
+            {easy.blocks.map((b, i) => <Block key={i} b={b} />)}
+          </div>
+          <details className="card chapter-body tele-more">
+            <summary>Teraz to samo fachowo (tak trzeba napisać na zaliczeniu)</summary>
+            {ch.blocks.map((b, i) => <Block key={i} b={b} />)}
+          </details>
+        </>
+      ) : (
+        <div className="card chapter-body">
+          <Gnome text={ch.gnome} mood={ch.star ? 'warn' : 'talk'} compact />
+          {ch.blocks.map((b, i) => <Block key={i} b={b} />)}
+        </div>
+      )}
       <div className="nav">
         {prev ? <button className="btn" onClick={() => go('teoria', prev.id)}>← {prev.short}</button> : <span />}
         <button
@@ -264,6 +328,7 @@ function Quiz({ prog, save }) {
       <div className="card">
         <div className="card-title">{q.topic}</div>
         <h3 className="q-text"><Rich>{q.q}</Rich></h3>
+        <TeleHint key={i} item={q} />
         <div className="opts">
           {q.order.map((j, n) => {
             const cls = !answered ? '' : j === q.a ? ' right' : j === pick ? ' wrong' : ' dim'
@@ -395,6 +460,7 @@ function TaskView({ task, go, prog, save }) {
         <div className="card">
           {task.schem && <div className="task-schem"><Schem {...task.schem} /></div>}
           <div className="task-text"><p><Rich>{task.text}</Rich></p></div>
+          <TeleHint item={task} />
           <div className="fields">
             {task.fields.map((f) => {
               const r = res[f.k]
@@ -576,6 +642,15 @@ export function ElektronikaSection({ data, page, id, go }) {
       /* brak pamięci – trudno */
     }
   }
+  const [tele, setTele] = useState(loadTele)
+  const toggleTele = () => {
+    setTele(!tele)
+    try {
+      localStorage.setItem(TELE_KEY, tele ? '0' : '1')
+    } catch {
+      /* brak pamięci – trudno */
+    }
+  }
   const markRead = (cid) => !prog.read[cid] && save({ ...prog, read: { ...prog.read, [cid]: true } })
   const tabs = data.tabs ?? TABS
   const HomeView = data.Home
@@ -595,12 +670,14 @@ export function ElektronikaSection({ data, page, id, go }) {
 
   const active = tabs.some(([p]) => p === page) ? page : ''
   return (
-    <D.Provider value={data}>
+    <D.Provider value={{ ...data, tele }}>
       <nav className="subnav">
         {tabs.map(([p, label]) => (
           <button key={p} className={active === p ? 'on' : ''} onClick={() => go(p)}>{label}</button>
         ))}
       </nav>
+      <TeleSwitch on={tele} toggle={toggleTele} />
+      {tele && !id && (page === '' || page === 'teoria') && <Ekipa />}
       {body}
     </D.Provider>
   )
