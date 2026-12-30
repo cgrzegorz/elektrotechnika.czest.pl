@@ -104,7 +104,10 @@ export const TOPICS = [
     ],
     blocks: [
       { eq: r`R_w=\frac{E_0}{J_z}\qquad\left[\frac{\mathrm V}{\mathrm A}=\Omega\right]` },
-      { p: 'Skąd wzór: zwieramy zaciski schematu Thevenina. W oczku zostaje tylko R_w, więc z prawa Ohma $J_z=E_0/R_w$. Po przekształceniu: $R_w=E_0/J_z$.' },
+      { list: [
+        '**E_0** – napięcie stanu jałowego (zaciski rozwarte) [V],',
+        '**J_z** – prąd zwarcia (zaciski zwarte) [A].',
+      ] },
       { fig: 'rwMeas' },
       { h: 'Trzy sposoby na R_w' },
       { list: [
@@ -134,7 +137,7 @@ export const TOPICS = [
     ],
     blocks: [
       { fig: 'iv' },
-      { eq: r`E_0=R_wI+U\ \Rightarrow\ I=\frac{E_0-U}{R_w}=J_z-\frac{U}{R_w}`, note: 'II prawo Kirchhoffa. Wzór typu y = b − ax, czyli prosta opadająca.' },
+      { eq: r`I=\frac{E_0-U}{R_w}`, note: 'Im większe U, tym mniejsze I, czyli prosta opadająca.' },
       { table: { head: ['Punkt', 'U', 'I'], rows: [
         ['stan jałowy (rozwarcie)', 'E_0', '0'],
         ['stan zwarcia', '0', '$J_z=E_0/R_w$'],
@@ -252,7 +255,7 @@ export const TOPICS = [
       ] } },
       { fig: 'triZ' },
       { h: 'Równoległy' },
-      { eq: r`Z=\frac1Y=\frac{1}{\sqrt{G^2+(B_C-B_L)^2}}` },
+      { eq: r`Z=\frac{1}{\sqrt{G^2+(B_C-B_L)^2}}` },
       { table: { head: ['Symbol', 'Nazwa', 'Jednostka'], rows: [
         ['Y', 'moduł admitancji, Y = 1/Z', 'S'],
         ['$G=\\frac1R$', 'konduktancja', 'S'],
@@ -355,17 +358,11 @@ export const TOPICS = [
       { h: 'Własny rytm' },
       { p: 'Ciężarek na sprężynie buja się w swoim tempie. Cięższy (większe **L**) buja się wolniej. Bardziej miękka sprężyna (większe **C**) też wolniej. Dlatego L i C stoją **na dole ułamka**: większe L lub C, niższa pulsacja.' },
       { p: 'A rezystor? To tarcie. Tłumi bujanie, ale **nie zmienia rytmu**. Dlatego nie ma go we wzorze.' },
-      { h: 'Wyprowadzenie na jednym oddechu' },
-      { flow: [
-        ['Zapisz warunek', '$\\omega L=\\frac{1}{\\omega C}$'],
-        ['Pomnóż przez $\\omega C$', '$\\omega^2LC=1$'],
-        ['Pierwiastek i gotowe', '$\\omega_0=\\frac{1}{\\sqrt{LC}}$'],
-      ] },
       { ask: ['C jest 4 razy większe. Co z częstotliwością?', 'Spada 2 razy, bo C siedzi pod pierwiastkiem.'] },
     ],
     blocks: [
-      { eq: r`\omega L=\frac{1}{\omega C}\ \Rightarrow\ \omega^2LC=1\ \Rightarrow\ \omega_0=\frac{1}{\sqrt{LC}}` },
-      { eq: r`f_0=\frac{\omega_0}{2\pi}=\frac{1}{2\pi\sqrt{LC}}` },
+      { eq: r`\omega_0=\frac{1}{\sqrt{LC}}` },
+      { eq: r`f_0=\frac{1}{2\pi\sqrt{LC}}`, note: 'To samo jako częstotliwość w Hz. Pytanie jest o pulsację, więc na kartce wystarczy wzór wyżej.' },
       { table: { head: ['Symbol', 'Nazwa', 'Jednostka'], rows: [
         ['$\\omega_0$', 'pulsacja rezonansowa (częstotliwość kątowa)', 'rad/s'],
         ['$f_0$', 'częstotliwość rezonansowa', 'Hz'],
@@ -490,21 +487,20 @@ export const SHEETS = [
   },
   {
     id: 'rw', topic: 'z1-3', lab: 'z1', title: 'Rezystancja zastępcza', q: 'Podaj i wyjaśnij wzór na rezystancję dwójnika zastępczego wynikający z twierdzenia Thevenina.',
-    plan: [[0, 1, 'Wzór w ramce'], [1, 3, 'Opis liter i skąd wzór'], [3, 5, 'Dwa schematy pomiaru']], draw: ['rwMeas'],
+    plan: [[0, 1, 'Wzór w ramce'], [1, 3, 'Opis liter z jednostkami'], [3, 5, 'Dwa schematy pomiaru']], draw: ['rwMeas'],
     eq: [r`R_w=\frac{E_0}{J_z}\ [\Omega]`],
     write: [
       'E_0 – napięcie między zaciskami A-B w **stanie jałowym** [V], mierzone **woltomierzem**.',
       'J_z – prąd w gałęzi A-B w **stanie zwarcia** [A], mierzony **amperomierzem**.',
-      'Wzór wynika z prawa Ohma: po zwarciu zacisków dwójnika Thevenina $J_z=E_0/R_w$.',
-      'Teoretycznie: rezystancja widziana z zacisków A-B przy **zwartych** źródłach napięcia i **rozwartych** źródłach prądu.',
+      'R_w – rezystancja zastępcza [Ω], czyli rezystancja widziana z zacisków A-B przy **zwartych** źródłach napięcia i **rozwartych** źródłach prądu.',
     ],
     sos: '$R_w=E_0/J_z$, napięcie jałowe przez prąd zwarcia, w omach.',
-    points: ['Wzór $R_w=E_0/J_z$', 'E_0: stan jałowy, V', 'J_z: stan zwarcia, A', 'Skąd wzór (zwarcie dwójnika Thevenina)', 'Sposób teoretyczny: źródła zwarte / rozwarte', 'Rysunek dwóch pomiarów'],
+    points: ['Wzór $R_w=E_0/J_z$', 'E_0: stan jałowy, V', 'J_z: stan zwarcia, A', 'R_w: widziana z A-B, źródła zwarte / rozwarte', 'Rysunek dwóch pomiarów'],
   },
   {
     id: 'iv', topic: 'z1-4', lab: 'z1', title: 'Charakterystyka I = f(U)', q: 'Przedstaw charakterystykę prądowo-napięciową dla dwójnika zastępczego wynikającą z twierdzenia Thevenina.',
     plan: [[0, 2, 'Wykres: osie, dwa punkty, prosta'], [2, 3, 'Równanie prostej'], [3, 5, 'Opis punktów i sprawdzenie']], draw: ['iv'],
-    eq: [r`E_0=R_wI+U\ \Rightarrow\ I=\frac{E_0-U}{R_w}`],
+    eq: [r`I=\frac{E_0-U}{R_w}`],
     write: [
       'Charakterystyka jest **linią prostą opadającą** o nachyleniu $-1/R_w$.',
       '**Stan jałowy:** I = 0, U = E_0.',
@@ -517,18 +513,18 @@ export const SHEETS = [
   {
     id: 'cewka', topic: 'z5-1', lab: 'z5', title: 'Przebiegi: idealna cewka', q: 'Narysuj przebiegi czasowe napięcia i prądu dla idealnej cewki przy zasilaniu sinusoidalnie zmiennym w czasie.',
     plan: [[0, 2.5, 'Wykres: osie, prąd, napięcie, strzałka 90°'], [2.5, 4, 'Wzory'], [4, 5, 'Zdanie i sprawdzenie']], draw: ['waveL'],
-    eq: [r`i_L=I_m\sin\omega t`, r`u_L=L\frac{di_L}{dt}=X_LI_m\sin(\omega t+90^\circ)`, r`X_L=\omega L`],
+    eq: [r`i_L=I_m\sin\omega t`, r`u_L=X_LI_m\sin(\omega t+90^\circ)`, r`X_L=\omega L`],
     write: ['Napięcie na idealnej cewce **wyprzedza prąd o 90°** (π/2, ćwierć okresu).', 'X_L – reaktancja indukcyjna [Ω]; wartości skuteczne: $U_L=X_LI_L$.'],
     sos: 'Prąd od zera, napięcie **od szczytu**. Podpis: u_L wyprzedza i_L o 90°.',
-    points: ['Dwie sinusoidy, podpisane osie i krzywe', 'Napięcie startuje ze szczytu, prąd od zera', 'Zaznaczone 90° (T/4)', 'Zdanie: napięcie wyprzedza prąd', 'Wzór $u_L=L\\,di/dt$ lub $X_L=\\omega L$'],
+    points: ['Dwie sinusoidy, podpisane osie i krzywe', 'Napięcie startuje ze szczytu, prąd od zera', 'Zaznaczone 90° (T/4)', 'Zdanie: napięcie wyprzedza prąd', 'Wzór na u_L albo $X_L=\\omega L$'],
   },
   {
     id: 'kondensator', topic: 'z5-1', lab: 'z5', title: 'Przebiegi: idealny kondensator', q: 'Narysuj przebiegi czasowe napięcia i prądu dla idealnego kondensatora przy zasilaniu sinusoidalnie zmiennym w czasie.',
     plan: [[0, 2.5, 'Wykres: osie, prąd, napięcie, strzałka 90°'], [2.5, 4, 'Wzory'], [4, 5, 'Zdanie i sprawdzenie']], draw: ['waveC'],
-    eq: [r`i_C=I_m\sin\omega t`, r`u_C=\frac1C\int i_C\,dt=X_CI_m\sin(\omega t-90^\circ)`, r`X_C=\frac{1}{\omega C}`],
+    eq: [r`i_C=I_m\sin\omega t`, r`u_C=X_CI_m\sin(\omega t-90^\circ)`, r`X_C=\frac{1}{\omega C}`],
     write: ['Napięcie na idealnym kondensatorze **opóźnia się względem prądu o 90°** (π/2, ćwierć okresu), czyli prąd wyprzedza napięcie.', 'X_C – reaktancja pojemnościowa [Ω]; wartości skuteczne: $U_C=X_CI_C$.'],
     sos: 'Prąd od zera, napięcie **od dołka**. Podpis: u_C opóźnia się za i_C o 90°.',
-    points: ['Dwie sinusoidy, podpisane osie i krzywe', 'Napięcie startuje z dołka, prąd od zera', 'Zaznaczone 90° (T/4)', 'Zdanie: napięcie opóźnia się', 'Wzór z całką lub $X_C=1/(\\omega C)$'],
+    points: ['Dwie sinusoidy, podpisane osie i krzywe', 'Napięcie startuje z dołka, prąd od zera', 'Zaznaczone 90° (T/4)', 'Zdanie: napięcie opóźnia się', 'Wzór na u_C albo $X_C=1/(\\omega C)$'],
   },
   {
     id: 'wsk-szer', topic: 'z5-2', lab: 'z5', title: 'Wykres wskazowy: RLC szeregowy', q: 'Narysuj wykres wskazowy (wektorowy) napięć i prądów dla układu dwójnika RLC szeregowego.',
@@ -557,8 +553,8 @@ export const SHEETS = [
   {
     id: 'z-rown', topic: 'z5-3', lab: 'z5', title: 'Moduł impedancji: równoległy', q: 'Podaj i wyjaśnij wielkości występujące we wzorze na moduł impedancji zastępczej obwodu dla dwójnika RLC równoległego.',
     plan: PLAN.formula, draw: ['triY'],
-    eq: [r`Z=\frac1Y=\frac{1}{\sqrt{G^2+(B_C-B_L)^2}}`, r`G=\frac1R,\quad B_C=\omega C,\quad B_L=\frac{1}{\omega L},\quad \omega=2\pi f`],
-    write: ['Z – moduł impedancji [Ω], Y – moduł admitancji [S].', 'G – konduktancja [S], R – rezystancja [Ω].', 'B_C – susceptancja pojemnościowa [S], C – pojemność [F].', 'B_L – susceptancja indukcyjna [S], L – indukcyjność [H].', 'ω – pulsacja [rad/s].'],
+    eq: [r`Z=\frac{1}{\sqrt{G^2+(B_C-B_L)^2}}`, r`G=\frac1R,\quad B_C=\omega C,\quad B_L=\frac{1}{\omega L},\quad \omega=2\pi f`],
+    write: ['Z – moduł impedancji [Ω], Y = 1/Z – moduł admitancji [S].', 'G – konduktancja [S], R – rezystancja [Ω].', 'B_C – susceptancja pojemnościowa [S], C – pojemność [F].', 'B_L – susceptancja indukcyjna [S], L – indukcyjność [H].', 'ω – pulsacja [rad/s].'],
     sos: 'Wzór „jeden przez pierwiastek” i podpisy: G konduktancja, B_C i B_L susceptancje, wszystko w S.',
     points: ['Wzór na Z (jeden przez pierwiastek)', 'Z i Y nazwane, z jednostkami', '$G=1/R$ nazwane', '$B_C=\\omega C$ nazwane', '$B_L=1/(\\omega L)$ nazwane', 'Trójkąt admitancji'],
   },
@@ -593,11 +589,11 @@ export const SHEETS = [
   },
   {
     id: 'omega0', topic: 'z6-2', lab: 'z6', title: 'Pulsacja rezonansowa', q: 'Podaj i wyjaśnij wielkości występujące we wzorze na pulsację, przy której występuje rezonans.',
-    plan: [[0, 1.5, 'Wyprowadzenie i wzór w ramce'], [1.5, 3.5, 'Opis liter z jednostkami'], [3.5, 5, 'Wykres X_L, X_C i sprawdzenie']], draw: ['reactances'],
-    eq: [r`\omega L=\frac{1}{\omega C}\ \Rightarrow\ \omega_0=\frac{1}{\sqrt{LC}}`, r`f_0=\frac{\omega_0}{2\pi}=\frac{1}{2\pi\sqrt{LC}}`],
-    write: ['$\\omega_0$ – pulsacja rezonansowa [rad/s], f_0 – częstotliwość rezonansowa [Hz].', 'L – indukcyjność cewki [H].', 'C – pojemność kondensatora [F].', 'Pulsacja rezonansowa zależy **tylko od L i C**; rezystancja na nią nie wpływa, zmienia jedynie dobroć obwodu.'],
+    plan: [[0, 1, 'Wzór w ramce'], [1, 3.5, 'Opis liter z jednostkami'], [3.5, 5, 'Wykres X_L, X_C i sprawdzenie']], draw: ['reactances'],
+    eq: [r`\omega_0=\frac{1}{\sqrt{LC}}`],
+    write: ['$\\omega_0$ – pulsacja rezonansowa [rad/s], czyli ta, przy której $X_L=X_C$.', 'L – indukcyjność cewki [H].', 'C – pojemność kondensatora [F].', 'Pulsacja rezonansowa zależy **tylko od L i C**; rezystancja na nią nie wpływa, zmienia jedynie dobroć obwodu.'],
     sos: '$\\omega_0=1/\\sqrt{LC}$, L w henrach, C w faradach, wynik w rad/s.',
-    points: ['Wzór na $\\omega_0$', 'Skąd wzór ($X_L=X_C$)', '$\\omega_0$ w rad/s', 'L w H, C w F', 'R nie wpływa na $\\omega_0$', 'Wzór na f_0 albo wykres'],
+    points: ['Wzór na $\\omega_0$', '$\\omega_0$ w rad/s', 'L w H, C w F', 'R nie wpływa na $\\omega_0$', 'Wykres: X_L i X_C przecinają się w $\\omega_0$'],
   },
   {
     id: 'charakt', topic: 'z6-3', lab: 'z6', title: 'Charakterystyki i wskazy w rezonansie', q: 'Narysuj charakterystyki częstotliwościowe i wykres wskazowy (wektorowy) dla rezonansu w szeregowej gałęzi RLC.',

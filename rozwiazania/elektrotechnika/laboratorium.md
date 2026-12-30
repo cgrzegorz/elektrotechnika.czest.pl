@@ -39,8 +39,7 @@ $$R_w=\frac{E_0}{J_z}\ [\Omega]$$
 
 - E_0 – napięcie między zaciskami A-B w **stanie jałowym** [V], mierzone **woltomierzem**.
 - J_z – prąd w gałęzi A-B w **stanie zwarcia** [A], mierzony **amperomierzem**.
-- Wzór wynika z prawa Ohma: po zwarciu zacisków dwójnika Thevenina $J_z=E_0/R_w$.
-- Teoretycznie: rezystancja widziana z zacisków A-B przy **zwartych** źródłach napięcia i **rozwartych** źródłach prądu.
+- R_w – rezystancja zastępcza [Ω], czyli rezystancja widziana z zacisków A-B przy **zwartych** źródłach napięcia i **rozwartych** źródłach prądu.
 
 **Została minuta?** $R_w=E_0/J_z$, napięcie jałowe przez prąd zwarcia, w omach.
 
@@ -48,7 +47,7 @@ $$R_w=\frac{E_0}{J_z}\ [\Omega]$$
 
 _Przedstaw charakterystykę prądowo-napięciową dla dwójnika zastępczego wynikającą z twierdzenia Thevenina._
 
-$$E_0=R_wI+U\ \Rightarrow\ I=\frac{E_0-U}{R_w}$$
+$$I=\frac{E_0-U}{R_w}$$
 
 - Charakterystyka jest **linią prostą opadającą** o nachyleniu $-1/R_w$.
 - **Stan jałowy:** I = 0, U = E_0.
@@ -65,7 +64,7 @@ _Narysuj przebiegi czasowe napięcia i prądu dla idealnej cewki przy zasilaniu 
 
 $$i_L=I_m\sin\omega t$$
 
-$$u_L=L\frac{di_L}{dt}=X_LI_m\sin(\omega t+90^\circ)$$
+$$u_L=X_LI_m\sin(\omega t+90^\circ)$$
 
 $$X_L=\omega L$$
 
@@ -80,7 +79,7 @@ _Narysuj przebiegi czasowe napięcia i prądu dla idealnego kondensatora przy za
 
 $$i_C=I_m\sin\omega t$$
 
-$$u_C=\frac1C\int i_C\,dt=X_CI_m\sin(\omega t-90^\circ)$$
+$$u_C=X_CI_m\sin(\omega t-90^\circ)$$
 
 $$X_C=\frac{1}{\omega C}$$
 
@@ -137,11 +136,11 @@ $$X_L=\omega L,\quad X_C=\frac{1}{\omega C},\quad \omega=2\pi f$$
 
 _Podaj i wyjaśnij wielkości występujące we wzorze na moduł impedancji zastępczej obwodu dla dwójnika RLC równoległego._
 
-$$Z=\frac1Y=\frac{1}{\sqrt{G^2+(B_C-B_L)^2}}$$
+$$Z=\frac{1}{\sqrt{G^2+(B_C-B_L)^2}}$$
 
 $$G=\frac1R,\quad B_C=\omega C,\quad B_L=\frac{1}{\omega L},\quad \omega=2\pi f$$
 
-- Z – moduł impedancji [Ω], Y – moduł admitancji [S].
+- Z – moduł impedancji [Ω], Y = 1/Z – moduł admitancji [S].
 - G – konduktancja [S], R – rezystancja [Ω].
 - B_C – susceptancja pojemnościowa [S], C – pojemność [F].
 - B_L – susceptancja indukcyjna [S], L – indukcyjność [H].
@@ -196,11 +195,9 @@ $$X_L=X_C\ \Leftrightarrow\ \omega L=\frac{1}{\omega C}$$
 
 _Podaj i wyjaśnij wielkości występujące we wzorze na pulsację, przy której występuje rezonans._
 
-$$\omega L=\frac{1}{\omega C}\ \Rightarrow\ \omega_0=\frac{1}{\sqrt{LC}}$$
+$$\omega_0=\frac{1}{\sqrt{LC}}$$
 
-$$f_0=\frac{\omega_0}{2\pi}=\frac{1}{2\pi\sqrt{LC}}$$
-
-- $\omega_0$ – pulsacja rezonansowa [rad/s], f_0 – częstotliwość rezonansowa [Hz].
+- $\omega_0$ – pulsacja rezonansowa [rad/s], czyli ta, przy której $X_L=X_C$.
 - L – indukcyjność cewki [H].
 - C – pojemność kondensatora [F].
 - Pulsacja rezonansowa zależy **tylko od L i C**; rezystancja na nią nie wpływa, zmienia jedynie dobroć obwodu.
