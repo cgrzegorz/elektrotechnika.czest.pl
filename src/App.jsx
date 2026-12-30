@@ -5,6 +5,7 @@ import TrojkatSection from './sections/TrojkatSection.jsx'
 import HarmoniczneSection from './sections/HarmoniczneSection.jsx'
 import DiodyTranzystorySection from './sections/DiodyTranzystorySection.jsx'
 import LabElektronikaSection from './sections/LabElektronikaSection.jsx'
+import LabElektrotechnikaSection from './sections/LabElektrotechnikaSection.jsx'
 import EgzaminSection from './sections/EgzaminSection.jsx'
 import MikroZaliczenieSection from './sections/MikroZaliczenieSection.jsx'
 import MetrologiaSection from './sections/MetrologiaSection.jsx'
@@ -17,6 +18,7 @@ const SECTION_VIEWS = {
   'elektrotechnika/trojkat': TrojkatSection,
   'elektrotechnika/harmoniczne': HarmoniczneSection,
   'elektrotechnika/egzamin': EgzaminSection,
+  'elektrotechnika/laboratorium': LabElektrotechnikaSection,
   'elektronika/diody-tranzystory': DiodyTranzystorySection,
   'elektronika/laboratorium': LabElektronikaSection,
   'mikro/zaliczenie': MikroZaliczenieSection,

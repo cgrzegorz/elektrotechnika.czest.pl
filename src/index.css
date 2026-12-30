@@ -504,3 +504,35 @@ ol.plan li { margin: 3px 0; }
 .ekipa svg { display: block; width: 100%; height: auto; }
 .ekipa svg svg { display: inline; width: 128px; height: 160px; }
 .ekipa figcaption { margin-top: 6px; }
+
+/* ---------- laboratorium z elektrotechniki (le-) ---------- */
+.le-fig { max-width: 500px; }
+.le-card { margin: 12px 0; scroll-margin-top: 70px; }
+.le-card > summary { cursor: pointer; }
+.le-sheet { margin: 12px 0; }
+.le-plan { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0 0 10px; }
+.le-plan li { flex: 1 1 150px; background: var(--accent-soft); border-radius: 8px; padding: 6px 10px; font-size: 0.85rem; }
+.le-plan b { color: var(--accent); font-variant-numeric: tabular-nums; }
+.le-paper { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; }
+.le-paper > * { min-width: 0; }
+.le-eqs { overflow-x: auto; }
+.le-eqs .katex-display { margin: 8px 0; }
+.le-write { padding-left: 20px; margin: 8px 0; }
+.le-write li { margin: 6px 0; }
+.le-points { border: 1px solid var(--line); border-radius: 12px; padding: 8px 14px; margin: 0; display: grid; gap: 4px; }
+.le-points legend { font-weight: 800; padding: 0 6px; }
+.le-points label { display: flex; gap: 10px; align-items: baseline; padding: 4px 0; cursor: pointer; }
+.le-run { padding: 32px 24px; }
+.le-run h2:focus { outline: none; }
+.le-opt { margin-top: 14px; }
+.le-opt .tm-mode { display: flex; width: fit-content; border-radius: 18px; }
+@media (max-width: 760px) { .le-paper { grid-template-columns: 1fr; } }
+@media print {
+  .topbar, .crumbs, .subnav, footer, .le-noprint { display: none !important; }
+  .card { box-shadow: none; }
+  .le-card { break-inside: avoid; }
+}
+.le-halo { paint-order: stroke; stroke: var(--paper); stroke-width: 4px; }
+
+/* Górne menu na wąskim ekranie przewija się w poziomie, zamiast rozpychać stronę. */
+@media (max-width: 760px) { .topbar nav { min-width: 0; overflow-x: auto; } .topbar nav button { flex: none; } .brand { flex: none; } }

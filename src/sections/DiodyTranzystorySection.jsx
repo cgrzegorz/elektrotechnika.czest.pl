@@ -4,6 +4,7 @@ import { TELE, DICT, shortFor } from '../data/elektronika/teletubis.js'
 import Kropek from '../components/elektronika/Kropek.jsx'
 import Ekipa from '../components/elektronika/Ekipa.jsx'
 import Water from '../components/elektronika/Water.jsx'
+import { loadTele, saveTele } from '../lib/tele.js'
 import Gnome, { GnomeFigure } from '../components/Gnome.jsx'
 import { Rich, Tex } from '../components/MathText.jsx'
 import Schem, { Symbols } from '../components/elektronika/Schem.jsx'
@@ -24,17 +25,8 @@ const loadP = (key) => {
   }
 }
 
-// Tryb Idioty (w kodzie: tele) – jeden przełącznik dla obu działów elektroniki, zapamiętany w przeglądarce.
-const TELE_KEY = 'elektronika-teletubis'
-const loadTele = () => {
-  try {
-    return localStorage.getItem(TELE_KEY) === '1'
-  } catch {
-    return false
-  }
-}
-
-function TeleSwitch({ on, toggle }) {
+// Tryb Idioty (w kodzie: tele) – jeden przełącznik dla wszystkich działów, które go mają, zapamiętany w przeglądarce.
+export function TeleSwitch({ on, toggle }) {
   return (
     <button type="button" role="switch" aria-checked={on} className="tele-switch" onClick={toggle}>
       <Kropek size={36} />
@@ -645,11 +637,7 @@ export function ElektronikaSection({ data, page, id, go }) {
   const [tele, setTele] = useState(loadTele)
   const toggleTele = () => {
     setTele(!tele)
-    try {
-      localStorage.setItem(TELE_KEY, tele ? '0' : '1')
-    } catch {
-      /* brak pamięci – trudno */
-    }
+    saveTele(!tele)
   }
   const markRead = (cid) => !prog.read[cid] && save({ ...prog, read: { ...prog.read, [cid]: true } })
   const tabs = data.tabs ?? TABS

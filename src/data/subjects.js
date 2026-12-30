@@ -32,6 +32,12 @@ export const SUBJECTS = [
         desc: 'Cała teoria z prezentacji (sprzężenia, trójfazowe, pomiary mocy, składowe symetryczne, harmoniczne) z żółtymi „must have”, trening, mini-zadania i egzamin próbny na czas.',
         ready: true,
       },
+      {
+        id: 'laboratorium',
+        name: 'Laboratorium – kolokwium Z1, Z5, Z6 (5 min na pytanie)',
+        desc: 'Thevenin i Norton, obwody RLC, rezonans szeregowy. 12 pytań z listy: nauka (także w Trybie Idioty), gotowe kartki na 5 minut i próba na czas.',
+        ready: true,
+      },
     ],
   },
   {

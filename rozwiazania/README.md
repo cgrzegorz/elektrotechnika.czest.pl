@@ -10,6 +10,7 @@ z tego samego silnika obliczeń, którego używa aplikacja (`npm run solutions`)
 | Układy trójfazowe gwiazda–gwiazda | [gwiazda-gwiazda.md](elektrotechnika/gwiazda-gwiazda.md) | gotowe (10 zadań z opracowaniem + 10 do ćwiczeń) |
 | Układy trójfazowe – odbiornik w trójkąt | [trojkat.md](elektrotechnika/trojkat.md) | gotowe (10 zadań z opracowaniem, w tym wzorcowe z kolokwium + 10 do ćwiczeń) |
 | Wyższe harmoniczne – metoda superpozycji | [harmoniczne.md](elektrotechnika/harmoniczne.md) | gotowe (8 zadań z opracowaniem, w tym 2 z tablicy + 8 do ćwiczeń) |
+| Laboratorium – kolokwium Z1, Z5, Z6 | [laboratorium.md](elektrotechnika/laboratorium.md) | gotowe (12 pytań, 16 kartek na 5 minut) |
 | _kolejny dział_ | – | wkrótce |
 
 ## Podstawy elektroniki
