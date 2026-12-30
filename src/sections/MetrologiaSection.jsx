@@ -1,10 +1,10 @@
-import { useEffect, useState } from 'react'
+import { createContext, useContext, useEffect, useState } from 'react'
 import { TOPICS, QUESTIONS, LAST_YEAR, qById, qByZr } from '../data/metrologia/pytania.js'
 import Gnome from '../components/Gnome.jsx'
 import { Rich, Tex } from '../components/MathText.jsx'
 
 // Dział: Metrologia › Zaliczenie wykładu (pytania opisowe, jak w zeszłym roku).
-// Jedna odpowiedź – taka, jaką pisze się na zaliczeniu (+ wzory).
+// Domyślnie krótka odpowiedź na egzamin; pełna (do zrozumienia tematu) pod przełącznikiem.
 
 const PKEY = 'metrologia-v1'
 const loadP = () => {
@@ -46,16 +46,26 @@ function SrcTag({ q }) {
   )
 }
 
+const FullMode = createContext(false)
+
 function Answer({ q }) {
+  const full = useContext(FullMode)
+  const { p, li, end, eqs } = full ? { p: q.full, eqs: q.eqs } : q.short
   return (
     <div className="tm-answer">
-      <p className="tm-text"><Rich>{q.full}</Rich></p>
-      {q.eqs && (
+      {p && <p className="tm-text"><Rich>{p}</Rich></p>}
+      {li && (
+        <ul className="met-pts">
+          {li.map((x, i) => <li key={i}><Rich>{x}</Rich></li>)}
+        </ul>
+      )}
+      {end && <p className="tm-text"><Rich>{end}</Rich></p>}
+      {eqs && (
         <div className="met-eqs">
-          {q.eqs.map((e, i) => <Tex key={i} display tex={e} />)}
+          {eqs.map((e, i) => <Tex key={i} display tex={e} />)}
         </div>
       )}
-      {q.note && <div className="trap"><b>Uwaga! </b><Rich>{q.note}</Rich></div>}
+      {full && q.note && <div className="trap"><b>Uwaga! </b><Rich>{q.note}</Rich></div>}
     </div>
   )
 }
@@ -386,7 +396,7 @@ function Home({ go, prog }) {
           <div className="eyebrow">Metrologia · zaliczenie wykładu</div>
           <h1>Pytania opisowe z odpowiedziami</h1>
           <p>
-            {QUESTIONS.length} pytań w stylu zeszłorocznego zaliczenia, ułożonych na podstawie slajdów z wykładów. Do każdego jest <b>odpowiedź do napisania na kartce</b> i najważniejsze wzory.
+            {QUESTIONS.length} pytań w stylu zeszłorocznego zaliczenia, ułożonych na podstawie slajdów z wykładów. Do każdego jest <b>krótka odpowiedź na egzamin</b> (kilka zdań i wzory, do napisania na kartce), a pełna wersja jest pod przełącznikiem, gdy chcesz lepiej zrozumieć temat.
           </p>
           <div className="hero-btns">
             <button className="btn primary big" onClick={() => go('zeszly-rok')}>Zeszły rok (12 pytań)</button>
@@ -460,6 +470,8 @@ export default function MetrologiaSection({ page, id, go }) {
   else if (page === 'wzory') body = <Formulas />
   else body = <Home go={go} prog={prog} />
 
+  const full = !!prog.full
+  const hasAnswers = ['pytania', 'zeszly-rok', 'probny', 'fiszki'].includes(page)
   const active = TABS.some(([p]) => p === page) ? page : ''
   return (
     <>
@@ -468,7 +480,13 @@ export default function MetrologiaSection({ page, id, go }) {
           <button key={p} className={active === p ? 'on' : ''} onClick={() => go(p)}>{lbl}</button>
         ))}
       </nav>
-      {body}
+      {hasAnswers && (
+        <div className="tm-chips met-mode" role="group" aria-label="Długość odpowiedzi">
+          <button className={'chip' + (full ? '' : ' on')} aria-pressed={!full} onClick={() => save({ ...prog, full: false })}>Krótkie – na egzamin</button>
+          <button className={'chip' + (full ? ' on' : '')} aria-pressed={full} onClick={() => save({ ...prog, full: true })}>Pełne – do zrozumienia</button>
+        </div>
+      )}
+      <FullMode.Provider value={full}>{body}</FullMode.Provider>
     </>
   )
 }

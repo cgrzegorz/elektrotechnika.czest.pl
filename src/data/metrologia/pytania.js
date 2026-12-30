@@ -10,10 +10,12 @@
 //   src   – 'slajdy' (wprost z prezentacji) albo 'wiedza' (tematu nie było na zdjęciach –
 //           odpowiedź z ogólnej wiedzy z metrologii, warto porównać z wykładem/książką),
 //   zr    – pozycja w zestawie z zeszłego roku, np. 'G1-5'.
+//   short – krótka odpowiedź na egzamin (dołączana z krotkie.js).
 // Pytania węższe (dodatkowe) są w pytania_extra.js.
 // W tekstach działa $LaTeX$, symbole z indeksem (R_b, I_{we}) i **pogrubienie**.
 
 import { EXTRA } from './pytania_extra.js'
+import { SHORT } from './krotkie.js'
 
 export const TOPICS = [
   { id: 'A', name: 'Podstawy metrologii, wielkości i układ SI', short: 'Podstawy i SI' },
@@ -558,7 +560,7 @@ const BASE = [
 ]
 
 const num = (id) => parseInt(id.slice(1), 10)
-export const QUESTIONS = [...BASE, ...EXTRA].sort((a, b) => a.t.localeCompare(b.t) || num(a.id) - num(b.id))
+export const QUESTIONS = [...BASE, ...EXTRA].map((q) => ({ ...q, short: SHORT[q.id] })).sort((a, b) => a.t.localeCompare(b.t) || num(a.id) - num(b.id))
 
 export const qById = (id) => QUESTIONS.find((q) => q.id === id)
 export const qByZr = (zr) => QUESTIONS.find((q) => q.zr === zr)
