@@ -170,6 +170,8 @@ export default function App() {
               {s.short}
             </button>
           ))}
+          {/* wyloguj() dodaje strona logowania (gate/); w trybie dev jej nie ma */}
+          {window.wyloguj && <button onClick={window.wyloguj}>Wyloguj</button>}
         </nav>
       </header>
       {subject && (

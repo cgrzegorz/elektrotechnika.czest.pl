@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet" />
+    <title>elektrotechnika.czest.pl</title>
+    <style id="gate-css">
+      * { box-sizing: border-box; }
+      body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 16px; background: #f4f1ea; color: #1f2433; font-family: 'Nunito', system-ui, sans-serif; line-height: 1.5; }
+      #gate { width: 100%; max-width: 360px; background: #fffdf8; border: 1px solid #e3ddd0; border-radius: 16px; padding: 24px; box-shadow: 0 6px 20px rgba(31, 36, 51, 0.06); }
+      #gate h1 { margin: 0 0 4px; font-size: 1.5rem; font-weight: 900; }
+      #gate p { margin: 0 0 16px; color: #6b7084; }
+      #gate label { display: block; font-weight: 700; margin-bottom: 12px; }
+      #gate input { display: block; width: 100%; margin-top: 4px; padding: 10px 12px; font: inherit; color: inherit; background: #fff; border: 1px solid #b9b2a3; border-radius: 10px; }
+      #gate input:focus-visible, #gate button:focus-visible { outline: 3px solid #b9a9f2; outline-offset: 1px; }
+      #gate button { width: 100%; padding: 11px; font: inherit; font-weight: 800; color: #fff; background: #6d4fd1; border: 0; border-radius: 10px; cursor: pointer; }
+      #gate button:disabled { opacity: 0.6; cursor: default; }
+      #gate #msg { margin: 12px 0 0; color: #c43d33; font-weight: 700; }
+      #gate #msg:empty { display: none; }
+    </style>
+  </head>
+  <body>
+    <form id="gate" hidden>
+      <h1>Logowanie</h1>
+      <p>Strona tylko dla zaproszonych osób.</p>
+      <label>Login <input id="login" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required /></label>
+      <label>Hasło <input id="haslo" name="password" type="password" autocomplete="current-password" required /></label>
+      <button>Zaloguj</button>
+      <p id="msg" role="alert"></p>
+    </form>
+    <noscript>Ta strona wymaga włączonego JavaScriptu.</noscript>
+    <div id="root"></div>
+    <script>
+      (() => {
+        const CFG = /*CFG*/ null
+        const SKEY = 'sesja-v1'
+        const form = document.getElementById('gate')
+        const msg = document.getElementById('msg')
+        const btn = form.querySelector('button')
+        const bytes = (b64) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0))
+
+        const forget = () => { try { localStorage.removeItem(SKEY) } catch { /* brak pamięci */ } }
+        const showForm = (text) => { form.hidden = false; msg.textContent = text || '' }
+
+        // Zapisana sesja: klucz odszyfrowujący i data wygaśnięcia.
+        const savedKey = () => {
+          try {
+            const s = JSON.parse(localStorage.getItem(SKEY))
+            if (s && s.exp > Date.now()) return bytes(s.key)
+          } catch { /* uszkodzony zapis – trzeba się zalogować */ }
+          forget()
+          return null
+        }
+
+        const deriveKey = async (login, pass) => {
+          const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(login + '\n' + pass), 'PBKDF2', false, ['deriveBits'])
+          return new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: bytes(CFG.salt), iterations: CFG.iter }, base, 256))
+        }
+
+        // Zwraca { css, js } albo null, gdy klucz nie pasuje.
+        const unlock = async (raw) => {
+          const res = await fetch(CFG.file)
+          if (!res.ok) throw new Error('HTTP ' + res.status)
+          const data = await res.arrayBuffer()
+          const key = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt'])
+          let zip
+          try {
+            zip = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(CFG.iv) }, key, data)
+          } catch {
+            return null
+          }
+          return new Response(new Blob([zip]).stream().pipeThrough(new DecompressionStream('gzip'))).json()
+        }
+
+        const start = ({ css, js }) => {
+          form.remove()
+          document.getElementById('gate-css').remove()
+          const st = document.createElement('style')
+          st.textContent = css
+          document.head.append(st)
+          window.wyloguj = () => { forget(); location.reload() }
+          const sc = document.createElement('script')
+          sc.type = 'module'
+          sc.textContent = js
+          document.body.append(sc)
+        }
+
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault()
+          btn.disabled = true
+          btn.textContent = 'Sprawdzam…'
+          msg.textContent = ''
+          try {
+            const raw = await deriveKey(form.username.value.trim().toLowerCase(), form.password.value)
+            const app = await unlock(raw)
+            if (app) {
+              try {
+                localStorage.setItem(SKEY, JSON.stringify({ key: btoa(String.fromCharCode(...raw)), exp: Date.now() + CFG.days * 864e5 }))
+              } catch { /* bez zapisu sesji też działa */ }
+              return start(app)
+            }
+            msg.textContent = 'Zły login lub hasło.'
+          } catch {
+            msg.textContent = 'Nie udało się wczytać strony. Odśwież ją i spróbuj ponownie.'
+          }
+          btn.disabled = false
+          btn.textContent = 'Zaloguj'
+        })
+
+        const raw = savedKey()
+        if (!raw) return showForm()
+        unlock(raw).then(
+          (app) => { if (app) start(app); else { forget(); showForm() } },
+          () => showForm('Nie udało się wczytać strony. Odśwież ją i spróbuj ponownie.'),
+        )
+      })()
+    </script>
+  </body>
+</html>
