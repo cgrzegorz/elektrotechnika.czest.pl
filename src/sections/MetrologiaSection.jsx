@@ -1,6 +1,8 @@
 import { createContext, useContext, useEffect, useState } from 'react'
 import { TOPICS, QUESTIONS, LAST_YEAR, qById, qByZr } from '../data/metrologia/pytania.js'
 import Gnome from '../components/Gnome.jsx'
+import AbcdTest from '../components/AbcdTest.jsx'
+import TEST from '../data/testy/metrologia.js'
 import { Rich, Tex } from '../components/MathText.jsx'
 
 // Dział: Metrologia › Zaliczenie wykładu (pytania opisowe, jak w zeszłym roku).
@@ -21,6 +23,7 @@ const TABS = [
   ['zeszly-rok', 'Zeszły rok'],
   ['probny', 'Próbne zaliczenie'],
   ['fiszki', 'Fiszki'],
+  ['test', 'Test'],
   ['wzory', 'Wzory'],
 ]
 
@@ -403,6 +406,7 @@ function Home({ go, prog }) {
             <button className="btn big" onClick={() => go('pytania')}>Wszystkie pytania</button>
             <button className="btn big" onClick={() => go('probny')}>Próbne zaliczenie</button>
             <button className="btn big" onClick={() => go('fiszki')}>Fiszki · umiem {known}/{QUESTIONS.length}</button>
+            <button className="btn big" onClick={() => go('test')}>Test ABCD ({TEST.Q.length} pytań)</button>
           </div>
         </div>
         <div className="hero-gnome">
@@ -467,6 +471,7 @@ export default function MetrologiaSection({ page, id, go }) {
   else if (page === 'zeszly-rok') body = <LastYear />
   else if (page === 'probny') body = <MockExam />
   else if (page === 'fiszki') body = <Flashcards prog={prog} save={save} />
+  else if (page === 'test') body = <AbcdTest test={TEST} />
   else if (page === 'wzory') body = <Formulas />
   else body = <Home go={go} prog={prog} />
 

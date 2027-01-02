@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { GROUPS, QUESTIONS, qById } from '../data/mikro/zaliczenieTM.js'
 import Gnome from '../components/Gnome.jsx'
+import AbcdTest from '../components/AbcdTest.jsx'
+import TEST from '../data/testy/mikro.js'
 
 // Dział: Technika mikroprocesorowa › Zaliczenie (pytania z ZaliczenieTM.doc).
 // Każda odpowiedź ma wersję krótką (2 zdania, domyślna) i rozszerzoną (3–4 zdania).
@@ -18,6 +20,7 @@ const TABS = [
   ['', 'Start'],
   ['pytania', 'Pytania'],
   ['fiszki', 'Fiszki'],
+  ['test', 'Test'],
   ['sciaga', 'Ściąga'],
 ]
 
@@ -500,6 +503,7 @@ function Home({ go, prog, mode, setMode }) {
           <div className="hero-btns">
             <button className="btn primary big" onClick={() => go('pytania')}>Pytania i odpowiedzi</button>
             <button className="btn big" onClick={() => go('fiszki')}>Fiszki · umiem {known}/{QUESTIONS.length}</button>
+            <button className="btn big" onClick={() => go('test')}>Test ABCD ({TEST.Q.length} pytań)</button>
             <button className="btn big" onClick={() => go('sciaga')}>Ściąga</button>
           </div>
         </div>
@@ -569,6 +573,7 @@ export default function MikroZaliczenieSection({ page, id, go }) {
   let body
   if (page === 'pytania') body = <QuestionList key={id || 'all'} prog={prog} save={save} mode={mode} setMode={setMode} id={id} />
   else if (page === 'fiszki') body = <Flashcards prog={prog} save={save} mode={mode} setMode={setMode} />
+  else if (page === 'test') body = <AbcdTest test={TEST} />
   else if (page === 'sciaga') body = <Cheat />
   else body = <Home go={go} prog={prog} mode={mode} setMode={setMode} />
 

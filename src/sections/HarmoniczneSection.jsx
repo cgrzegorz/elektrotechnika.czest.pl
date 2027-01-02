@@ -2,6 +2,8 @@ import { LEARN, PRACTICE, byId } from '../data/harmoniczne.js'
 import StepPlayer from '../components/StepPlayer.jsx'
 import Practice from '../components/Practice.jsx'
 import Gnome from '../components/Gnome.jsx'
+import AbcdTest from '../components/AbcdTest.jsx'
+import TEST from '../data/testy/harmoniczne.js'
 import CircuitHarm from '../components/harm/CircuitHarm.jsx'
 import CheatsheetHarm, { SuperDemo } from '../components/harm/CheatsheetHarm.jsx'
 import Waveform, { colorFor } from '../components/harm/Waveform.jsx'
@@ -83,6 +85,7 @@ function Home({ go, progress }) {
             <button className="btn primary big" onClick={() => go('nauka', 'H2')}>★ Zadanie 2 z tablicy</button>
             <button className="btn big" onClick={() => go('nauka')}>Ucz się z krasnalem ({LEARN.length} zadań)</button>
             <button className="btn big" onClick={() => go('cwiczenia')}>Sprawdź się ({PRACTICE.length} zadań) · {solved}/{PRACTICE.length}</button>
+            <button className="btn big" onClick={() => go('test')}>Test ABCD ({TEST.Q.length} pytań)</button>
           </div>
         </div>
         <div className="hero-gnome">
@@ -192,6 +195,7 @@ const TABS = [
   ['', 'Start'],
   ['nauka', 'Nauka'],
   ['cwiczenia', 'Ćwiczenia'],
+  ['test', 'Test'],
   ['sciaga', 'Ściąga'],
 ]
 
@@ -225,6 +229,8 @@ export default function HarmoniczneSection({ page, id, go, progress, save }) {
     body = <PracticeList go={go} progress={progress} reset={reset} />
   } else if (page === 'rozw' && id && byId(id)) {
     body = player(byId(id), () => go('cwiczenia', id), '← Wróć do zadania', 'Rozwiązanie zadania')
+  } else if (page === 'test') {
+    body = <AbcdTest test={TEST} />
   } else if (page === 'sciaga') {
     body = <CheatsheetHarm />
   } else {

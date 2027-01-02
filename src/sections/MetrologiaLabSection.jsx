@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { LABS, LAB_QUESTIONS, UNIQUE_IDS, labQ, twinOf } from '../data/metrologia/laboratorium.js'
 import Gnome from '../components/Gnome.jsx'
+import AbcdTest from '../components/AbcdTest.jsx'
+import TEST from '../data/testy/metrolab.js'
 import LabFig from '../components/metrologia/LabFig.jsx'
 import { Rich, Tex } from '../components/MathText.jsx'
 
@@ -15,7 +17,7 @@ const loadP = () => {
   }
 }
 
-const TABS = [['', 'Start'], ['pytania', 'Pytania'], ['fiszki', 'Fiszki']]
+const TABS = [['', 'Start'], ['pytania', 'Pytania'], ['fiszki', 'Fiszki'], ['test', 'Test']]
 const SRC = {
   instrukcja: ['z instrukcji', ''],
   slajdy: ['ze slajdów', ''],
@@ -221,6 +223,7 @@ function Home({ go, prog }) {
           <div className="hero-btns">
             <button className="btn primary big" onClick={() => go('pytania')}>Wszystkie pytania</button>
             <button className="btn big" onClick={() => go('fiszki')}>Fiszki</button>
+            <button className="btn big" onClick={() => go('test')}>Test ABCD ({TEST.Q.length} pytań)</button>
           </div>
         </div>
         <div className="hero-gnome">
@@ -280,7 +283,7 @@ export default function MetrologiaLabSection({ page, id, go }) {
           <button key={p} className={active === p ? 'on' : ''} onClick={() => go(p)}>{lbl}</button>
         ))}
       </nav>
-      {active === 'pytania' ? <QuestionList key={id || 'all'} id={id} {...props} /> : active === 'fiszki' ? <Flashcards {...props} /> : <Home go={go} prog={prog} />}
+      {active === 'pytania' ? <QuestionList key={id || 'all'} id={id} {...props} /> : active === 'fiszki' ? <Flashcards {...props} /> : active === 'test' ? <AbcdTest test={TEST} /> : <Home go={go} prog={prog} />}
     </>
   )
 }

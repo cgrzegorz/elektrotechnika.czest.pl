@@ -6,6 +6,30 @@ const ax = (s) => <Rich>{s}</Rich>
 /** Typowa charakterystyka diody krzemowej (w jednostkach umownych): ~0 do 0,6 V, potem stromo. */
 const dio = (x) => 1.5e-6 * (Math.exp(x / 0.05) - 1)
 
+/** Charakterystyka diody Zenera; u – litera napięcia (wykład: V, laboratorium: U), cmp – porównanie ze zwykłą diodą. */
+const zenerIv = (u, cmp = false) => (
+  <Plot
+    xr={[-6, 1.2]}
+    yr={[-5, 5]}
+    xLabel={ax(u + '_D')}
+    yLabel={ax('I_D')}
+    marks={[{ x: 0.7, label: '0,7' }, { x: -5.1, label: `−${u}_Z` }]}
+    curves={[
+      ...(cmp ? [{ f: () => 0.12, to: 0, cls: 'pc-ghost', dash: '4 4' }] : []),
+      { f: (x) => (x > -5 ? dio(x) : -(Math.exp((-5 - x) / 0.04) - 1) / 30), from: -5.25, cls: 'pc-a' },
+    ]}
+  >
+    {({ sx, sy }) => (
+      <g>
+        <line x1={sx(-5.6)} y1={sy(-1.4)} x2={sx(-0.4)} y2={sy(-1.4)} className="plot-mark" />
+        <text x={sx(-3.6)} y={sy(-1.8)} className="plot-t muted-t">{sub('I_Z min')}</text>
+        <text x={sx(-4.8)} y={sy(-3.5)} className="plot-t pc-a">stabilizacja</text>
+        {cmp && <text x={sx(-3)} y={sy(0.5)} className="plot-t muted-t" textAnchor="middle">zwykła dioda: prąd ≈ 0</text>}
+      </g>
+    )}
+  </Plot>
+)
+
 // Charakterystyki i diagramy do teorii.
 const PLOTS = {
   'diode-iv': () => (
@@ -59,26 +83,8 @@ const PLOTS = {
       ]}
     />
   ),
-  'zener-iv': () => (
-    <Plot
-      xr={[-6, 1.2]}
-      yr={[-5, 5]}
-      xLabel={ax('V_D')}
-      yLabel={ax('I_D')}
-      marks={[{ x: 0.7, label: '0,7' }, { x: -5.1, label: '−V_Z' }]}
-      curves={[
-        { f: (x) => (x > -5 ? dio(x) : -(Math.exp((-5 - x) / 0.04) - 1) / 30), from: -5.25, cls: 'pc-a' },
-      ]}
-    >
-      {({ sx, sy }) => (
-        <g>
-          <line x1={sx(-5.6)} y1={sy(-1.4)} x2={sx(-0.4)} y2={sy(-1.4)} className="plot-mark" />
-          <text x={sx(-3.6)} y={sy(-1.8)} className="plot-t muted-t">{sub('I_Z min')}</text>
-          <text x={sx(-4.8)} y={sy(-3.5)} className="plot-t pc-a">stabilizacja</text>
-        </g>
-      )}
-    </Plot>
-  ),
+  'zener-iv': () => zenerIv('V'),
+  'zener-iv-lab': () => zenerIv('U', true),
   'photo-iv': () => (
     <Plot
       xr={[-3, 1]}

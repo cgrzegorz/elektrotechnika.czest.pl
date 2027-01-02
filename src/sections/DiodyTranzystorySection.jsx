@@ -682,6 +682,7 @@ const DT_DATA = {
   quizModes: [
     { id: 'zal', label: 'Tylko „na zaliczenie”', f: (q) => q.zal },
     { id: 'sob', label: 'Z sobotniego wykładu', f: (q) => q.sob },
+    ...[...new Set(DT.QUIZ.map((q) => q.topic))].map((tp) => ({ id: tp, label: tp, f: (q) => q.topic === tp })),
   ],
 }
 

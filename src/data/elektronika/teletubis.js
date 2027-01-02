@@ -459,6 +459,7 @@ const SHORT = {
   'wzm. różnicowy': KORYTA,
   'wzmacniacz różnicowy': KORYTA,
   stabilizator: PLYWAK,
+  'dioda zenera': PRZELEW,
   d7: PRZELEW,
   ls1: PRZELEW,
   t1: 'Na 1 kroplę w bazie leci β kropel kolektorem, a emiterem wypływa wszystko razem: $I_E = I_C + I_B$.',

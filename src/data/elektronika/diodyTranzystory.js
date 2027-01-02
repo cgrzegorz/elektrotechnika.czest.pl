@@ -4,6 +4,8 @@
 //
 // Znaczniki w tekstach (komponent Rich): $…$ – wzór LaTeX, I_D – symbol z indeksem, **…** – pogrubienie.
 
+import { WYKLAD_EXTRA } from '../testy/elektronika.js'
+
 const r = String.raw
 
 /** Liczba po polsku: 3 cyfry znaczące, przecinek dziesiętny. */
@@ -461,7 +463,7 @@ export const QUIZ = [
   { topic: 'mały sygnał', q: 'Od czego zaczynamy analizę małosygnałową układu z diodą lub tranzystorem?', opts: ['Od analizy AC', 'Od analizy DC – wyznaczenia punktu pracy', 'Od zsumowania wyników', 'Od pomiaru β'], a: 1, why: 'Parametry małosygnałowe (r_d, g_m, r_π) zależą od prądów stałych, więc najpierw DC (źródła AC wyzerowane), potem AC.' },
   { topic: 'mały sygnał', q: 'Co robimy ze źródłem napięcia stałego w analizie AC?', opts: ['Zostawiamy bez zmian', 'Zastępujemy przerwą', 'Zerujemy – zastępujemy zwarciem', 'Podwajamy'], a: 2, why: 'W analizie AC liczymy tylko zmiany. Stałe źródło napięcia nie ma składowej zmiennej, więc zostaje zwarciem (do masy).' },
   { topic: 'mały sygnał', q: 'Jak traktujemy duży kondensator sprzęgający (C = ∞) w analizie DC, a jak w AC?', opts: ['DC – zwarcie, AC – przerwa', 'DC – przerwa, AC – zwarcie', 'W obu przerwa', 'W obu zwarcie'], a: 1, why: 'Kondensator nie przepuszcza prądu stałego (przerwa), a dla sygnału o dużej pojemności ma znikomą reaktancję (zwarcie).' },
-  { topic: 'tranzystory', q: 'Które tranzystory należą do unipolarnych (polowych)?', opts: ['npn i pnp', 'JFET i MOSFET', 'Tylko npn', 'Diody Zenera'], a: 1, why: 'Podział: bipolarne (npn, pnp) i unipolarne/polowe: złączowe (JFET) oraz z izolowaną bramką (MOS) – z kanałem wzbogacanym lub zubażanym.' },
+  { topic: 'MOS', q: 'Które tranzystory należą do unipolarnych (polowych)?', opts: ['npn i pnp', 'JFET i MOSFET', 'Tylko npn', 'Diody Zenera'], a: 1, why: 'Podział: bipolarne (npn, pnp) i unipolarne/polowe: złączowe (JFET) oraz z izolowaną bramką (MOS) – z kanałem wzbogacanym lub zubażanym.' },
   { topic: 'BJT', q: 'Jak nazywają się końcówki tranzystora bipolarnego?', opts: ['Bramka, dren, źródło', 'Baza, kolektor, emiter', 'Anoda, katoda, bramka', 'Baza, dren, emiter'], a: 1, why: 'B – baza, C – kolektor, E – emiter. Bramka/dren/źródło to MOSFET.' },
   { topic: 'BJT', q: 'Po czym na symbolu odróżnisz tranzystor npn od pnp?', opts: ['Po grubości bazy', 'Po strzałce na emiterze: npn – na zewnątrz, pnp – do środka', 'Po strzałce na kolektorze', 'Nie da się odróżnić'], a: 1, why: 'Strzałka na emiterze pokazuje kierunek prądu (od p do n).' },
   { topic: 'BJT', zal: true, q: 'Wymień stany pracy tranzystora bipolarnego. Która lista jest pełna i poprawna?', opts: ['aktywny, odcięcia, nasycenia, inwersyjny', 'odcięcia, triodowy, nasycenia', 'przewodzenia i zaporowy', 'aktywny, pasywny, reaktywny'], a: 0, why: 'Cztery stany wynikają z kombinacji polaryzacji dwóch złączy (DE i DC). Triodowy to zakres MOSFET-a.' },
@@ -508,6 +510,7 @@ export const QUIZ = [
   { sob: true, topic: 'wzm. operacyjny', q: 'CMRR (współczynnik tłumienia sygnału sumacyjnego) to:', opts: ['$|A_{Vcm}/A|$', '$|A/A_{Vcm}|$', '$A\\cdot A_{Vcm}$', '$V_{wy}/V_d$'], a: 1, why: 'Ile razy wzmocnienie różnicowe przewyższa wzmocnienie sygnału wspólnego. W dB: $20\\log|A/A_{Vcm}|$.' },
   { sob: true, topic: 'wzm. operacyjny', q: 'CMRR = 10⁵. Ile to decybeli?', opts: ['50 dB', '100 dB', '105 dB', '10 dB'], a: 1, why: '$20\\log 10^5 = 20\\cdot 5 = 100$ dB.' },
   { sob: true, topic: 'wzm. operacyjny', q: 'Typowy CMRR rzeczywistego wzmacniacza operacyjnego:', opts: ['1 ÷ 3 dB', '20 dB', '100 ÷ 120 dB', '−100 dB'], a: 2, why: 'Z tabeli z wykładu: 100–120 dB (idealnie ∞).' },
+  ...WYKLAD_EXTRA,
 ]
 
 // ---------------------------------------------------------------------------

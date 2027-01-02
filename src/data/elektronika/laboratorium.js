@@ -7,6 +7,7 @@
 // Znaczniki w tekstach (komponent Rich): $…$ – wzór LaTeX, U_we – symbol z indeksem, **…** – pogrubienie.
 
 import { fmt } from './diodyTranzystory.js'
+import { LAB_EXTRA } from '../testy/elektronika.js'
 
 export { fmt }
 const r = String.raw
@@ -87,7 +88,7 @@ export const THEORY = [
         list: [
           r`**Kierunek przewodzenia**: do ok. 0,5 V prąd jest pomijalny, potem rośnie wykładniczo. Dla krzemu przyjmujemy $U_F \approx 0{,}7$ V („kolano”).`,
           r`**Kierunek zaporowy**: płynie maleńki prąd wsteczny $I_R$ (nA–μA), prawie niezależny od napięcia.`,
-          r`**Przebicie**: po przekroczeniu napięcia przebicia prąd gwałtownie rośnie. Zwykła dioda może się wtedy zniszczyć, a dioda Zenera właśnie tak pracuje (stabilizacja).`,
+          r`**Przebicie**: po przekroczeniu napięcia przebicia prąd gwałtownie rośnie. Zwykła dioda może się wtedy zniszczyć, a dioda Zenera właśnie tak pracuje – ma własny opis i wykres niżej.`,
         ],
       },
       { eq: r`I = I_S\left[\exp\!\left(\frac{U}{n\,U_T}\right) - 1\right], \qquad U_T = \frac{kT}{q} \approx 26\ \mathrm{mV}`, note: 'Równanie Shockleya: I_S – prąd nasycenia (wsteczny), n = 1…2 – współczynnik emisji.' },
@@ -109,6 +110,39 @@ export const THEORY = [
       { h: 'Rezystancja statyczna i dynamiczna' },
       { eq: r`R_{st} = \frac{U}{I} \qquad\qquad r_d = \frac{\Delta U}{\Delta I} \approx \frac{n\,U_T}{I}`, note: 'Statyczna – stosunek napięcia do prądu w punkcie. Dynamiczna (różniczkowa) – odwrotność nachylenia charakterystyki; z pomiarów liczymy ją z dwóch bliskich punktów.' },
       { p: 'Temperatura: przy stałym prądzie napięcie przewodzenia **maleje o ok. 2 mV/K**, a prąd wsteczny **podwaja się co ok. 10 K**.' },
+      { h: 'Dioda Zenera' },
+      { p: 'Dioda Zenera to dioda zbudowana tak, żeby mogła **bezpiecznie pracować w przebiciu**. Zwykła dioda ma w kierunku zaporowym tylko blokować prąd, a jej napięcie przebicia jest duże (np. 1000 V) i przebicie może ją zniszczyć. W diodzie Zenera przebicie następuje przy małym, dokładnie znanym napięciu **U_Z** (np. 5,6 V).' },
+      { plot: 'zener-iv-lab' },
+      {
+        list: [
+          '**Kierunek przewodzenia** (prawa strona): tak samo jak zwykła dioda, ok. 0,7 V.',
+          '**Kierunek zaporowy, napięcie mniejsze od U_Z**: dioda jest zatkana i prąd prawie nie płynie.',
+          '**Przebicie** (lewa strona, prawie pionowa linia): prąd może się bardzo zmieniać, a napięcie pozostaje prawie równe U_Z. Dlatego dioda **stabilizuje napięcie**.',
+        ],
+      },
+      {
+        table: {
+          head: ['Napięcie na diodzie', 'Stan', 'W obliczeniach zastępujemy'],
+          rows: [
+            [r`$U_{AK} \ge 0{,}7$ V`, 'przewodzenie', 'źródłem 0,7 V (plus na anodzie)'],
+            [r`$-U_Z < U_{AK} < 0{,}7$ V`, 'zatkanie', 'przerwą, prąd 0'],
+            [r`$U_{KA} = U_Z$`, '**przebicie (stabilizacja)**', r`źródłem $U_Z$ (plus na **katodzie**)`],
+          ],
+        },
+      },
+      { h: 'Jak podłączyć diodę Zenera' },
+      { p: 'Włącza się ją **odwrotnie niż zwykłą diodę**: katoda do plusa, anoda do minusa. Odbiornik podłącza się równolegle do diody, a przed nią musi być **rezystor szeregowy R**, na którym odkłada się nadmiar napięcia.' },
+      { schem: { type: 'zener', p: { E: 'U_we', R: 'R', RL: 'R_L' } } },
+      { eq: r`I = \frac{U_{we} - U_Z}{R}, \qquad I_L = \frac{U_Z}{R_L}, \qquad I_Z = I - I_L`, note: 'Przykład: U_we = 12 V, U_Z = 5,6 V, R = 320 Ω, I_L = 10 mA. Przez R płynie 20 mA, więc na diodę zostaje 10 mA.' },
+      {
+        list: [
+          r`**$I_{Z\,min}$** – najmniejszy prąd, przy którym dioda jeszcze stabilizuje (zwykle kilka mA).`,
+          r`**$I_{Z\,max} = P_{max}/U_Z$** – największy dopuszczalny prąd. Powyżej niego dioda się przegrzewa. Np. 0,5 W i 5,6 V to ok. 89 mA.`,
+          r`**$r_z = \Delta U_Z/\Delta I_Z$** – rezystancja dynamiczna w przebiciu. Im mniejsza, tym lepsza stabilizacja.`,
+        ],
+      },
+      { trap: 'Najgorszy przypadek dla diody to **odłączony odbiornik**: wtedy cały prąd z rezystora R płynie przez nią. Za duże obciążenie też szkodzi, ale inaczej: dioda dostaje mniej niż I_Z min i przestaje stabilizować.' },
+      { zal: 'Dioda Zenera pracuje **w kierunku zaporowym, w zakresie przebicia**, i zawsze z **rezystorem szeregowym**. Dobór tego rezystora jest w rozdziale o stabilizatorze.' },
       { h: 'Schematy do wyznaczania charakterystyki' },
       { p: '**Kierunek przewodzenia.** Zasilacz regulowany E_reg, rezystor ograniczający R (chroni diodę przed zbyt dużym prądem), **miliamperomierz szeregowo**, **woltomierz bezpośrednio na diodzie**. To **układ poprawnie mierzonego napięcia**: przewodząca dioda ma małą rezystancję, więc prąd pobierany przez woltomierz (MΩ) jest pomijalny w porównaniu z prądem diody.' },
       { schem: { type: 'lab-diode', p: {} } },
@@ -652,6 +686,7 @@ export const QUIZ = [
   { topic: 'stabilizator', q: 'Napięcie wyjściowe stabilizatora z tranzystorem (wtórnik) i diodą Zenera U_Z wynosi:', opts: ['$U_Z$', '$U_Z - 0{,}7$ V', '$U_Z + 0{,}7$ V', '$U_{we}$'], a: 1, why: 'Emiter jest o U_BE ≈ 0,7 V niżej niż baza, a baza jest na potencjale U_Z.' },
   { topic: 'stabilizator', q: 'Co to jest napięcie zapasu (dropout)?', opts: ['minimalna różnica U_we − U_wy, przy której stabilizator jeszcze stabilizuje', 'napięcie tętnień', 'napięcie Zenera', 'spadek na bezpieczniku'], a: 0, why: '78xx potrzebuje ok. 2 V zapasu, stabilizatory LDO 0,1–0,5 V.' },
   { topic: 'stabilizator', q: 'Jak dobrać rezystor R stabilizatora z diodą Zenera?', opts: ['$R = (U_{we\\,min} - U_Z)/(I_{Z\\,min} + I_{L\\,max})$', '$R = U_Z/I_L$', '$R = U_{we}/I_Z$', 'dowolnie'], a: 0, why: 'W najgorszym przypadku (najniższe U_we, największe obciążenie) przez Zenera musi płynąć co najmniej I_Z min.' },
+  ...LAB_EXTRA,
 ]
 
 // ---------------------------------------------------------------------------
@@ -693,6 +728,16 @@ export const OPEN = [
       { plot: 'graetz' },
       { eq: r`U_{wy\,max} = \sqrt{2}\,U_{sk} - 2\cdot 0{,}7\ \mathrm{V}` },
       { p: 'Odejmujemy dwa spadki, bo prąd przechodzi zawsze przez dwie diody. Tętnienia mają podwójną częstotliwość sieci (100 Hz), dlatego łatwiej je wygładzić kondensatorem.' },
+    ],
+  },
+  {
+    topic: 'Dioda', ch: 'lab-dioda',
+    q: 'Opisz diodę Zenera: charakterystyka, czym różni się od zwykłej diody i jak się ją podłącza.',
+    a: [
+      { plot: 'zener-iv-lab' },
+      { p: 'W kierunku przewodzenia działa jak zwykła dioda (ok. 0,7 V). W kierunku zaporowym najpierw nie przewodzi, a przy napięciu U_Z następuje przebicie. Prąd może się wtedy bardzo zmieniać, a napięcie pozostaje prawie stałe. Zwykłą diodę przebicie może zniszczyć, dioda Zenera jest do niego zbudowana.' },
+      { schem: { type: 'zener', p: { E: 'U_we', R: 'R', RL: 'R_L' } } },
+      { p: 'Włącza się ją zaporowo (katoda do plusa), równolegle do odbiornika i z rezystorem szeregowym, który ogranicza prąd. Prąd diody musi być między I_Z min a I_Z max.' },
     ],
   },
   {
@@ -1291,6 +1336,7 @@ export const CHEAT = [
       ['\\text{przewodzenie: V na diodzie}', 'poprawnie mierzone napięcie'],
       ['\\text{zaporowo: V przed }\\mu A', 'poprawnie mierzony prąd'],
       [r`U_{wy} = U_m - 0{,}7\ |\ U_m - 1{,}4`, 'jednopołówkowy | Graetz'],
+      [r`I_Z = \frac{U_{we} - U_Z}{R} - I_L`, 'Zener: przebicie, katoda do plusa, R szeregowo'],
     ],
   },
   {

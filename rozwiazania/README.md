@@ -17,8 +17,8 @@ z tego samego silnika obliczeń, którego używa aplikacja (`npm run solutions`)
 
 | Dział | Plik | Stan |
 |---|---|---|
-| Diody i tranzystory (zaliczenie wykładu) | [diody-tranzystory.md](elektronika/diody-tranzystory.md) | gotowe (20 zadań + 42 pytania z odpowiedziami) |
-| Laboratorium – kolokwium zaliczeniowe | [laboratorium.md](elektronika/laboratorium.md) | gotowe (24 zadania, 20 pytań opisowych, 66 pytań testowych) |
+| Diody i tranzystory (zaliczenie wykładu) | [diody-tranzystory.md](elektronika/diody-tranzystory.md) | gotowe (26 zadań + 92 pytania z odpowiedziami) |
+| Laboratorium – kolokwium zaliczeniowe | [laboratorium.md](elektronika/laboratorium.md) | gotowe (24 zadania, 21 pytań opisowych, 140 pytań testowych) |
 
 ## Technika mikroprocesorowa
 

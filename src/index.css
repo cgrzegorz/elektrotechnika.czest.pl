@@ -542,3 +542,8 @@ ol.plan li { margin: 3px 0; }
 
 /* Górne menu na wąskim ekranie przewija się w poziomie, zamiast rozpychać stronę. */
 @media (max-width: 760px) { .topbar nav { min-width: 0; overflow-x: auto; } .topbar nav button { flex: none; } .brand { flex: none; } }
+
+/* Test ABCD – lista pytań do powtórzenia */
+.abcd-review { padding: 10px 0; border-top: 1px solid var(--line); }
+.abcd-review p { margin: 0 0 4px; }
+.abcd-ok { color: var(--ok); font-weight: 700; }

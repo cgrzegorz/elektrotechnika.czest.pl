@@ -1230,3 +1230,183 @@ Wzmacniacz operacyjny (idealny poza skończonym wzmocnieniem): $A = 10^5$ V/V, z
    **Odpowiedź:** 100 ÷ 120 dB
 
    Z tabeli z wykładu: 100–120 dB (idealnie ∞).
+
+63. E = 5 V, R = 2 kΩ i dioda krzemowa szeregowo. Prąd diody:
+
+   **Odpowiedź:** 2,15 mA
+
+   $(5 - 0{,}7)/2\ \mathrm{k}\Omega = 2{,}15$ mA. Wynik 2,5 mA to pominięcie spadku na diodzie.
+
+64. Zakładamy, że dioda przewodzi, a z obliczeń wychodzi $I_D < 0$. Co to znaczy?
+
+   **Odpowiedź:** Dioda nie przewodzi, więc $I_D = 0$
+
+   Ujemny prąd zaprzecza założeniu. Zastępujemy diodę przerwą i liczymy od nowa.
+
+65. W jakim zakresie leży współczynnik emisji n?
+
+   **Odpowiedź:** Od 1 do 2
+
+   Zakres 50–500 to typowe wartości β tranzystora.
+
+66. Jaki stan ma dioda Zenera, gdy $-V_Z < V_{AK} < 0{,}7$ V?
+
+   **Odpowiedź:** Zatkanie – przerwa
+
+   Za małe napięcie na przewodzenie i za małe zaporowe na przebicie.
+
+67. Czym zastępujemy diodę Zenera w przebiciu?
+
+   **Odpowiedź:** Źródłem V_Z z plusem na katodzie
+
+   W przebiciu prąd płynie od katody do anody, więc katoda ma wyższy potencjał.
+
+68. Stabilizator: E = 12 V, V_Z = 5 V, R = 350 Ω, R_L = 500 Ω. Prąd Zenera:
+
+   **Odpowiedź:** 10 mA
+
+   $I = 7/350 = 20$ mA, $I_L = 5/500 = 10$ mA, więc $I_Z = 10$ mA.
+
+69. Co się stanie, gdy prąd diody Zenera spadnie poniżej $I_{Z\,min}$?
+
+   **Odpowiedź:** Przestanie stabilizować
+
+   Punkt pracy schodzi z płaskiej części charakterystyki.
+
+70. Jak światło zmienia charakterystykę fotodiody?
+
+   **Odpowiedź:** Przesuwa ją w dół
+
+   Fotoprąd płynie w kierunku zaporowym i jest proporcjonalny do natężenia światła.
+
+71. W której ćwiartce fotodioda pracuje jako detektor światła?
+
+   **Odpowiedź:** W III, przy polaryzacji zaporowej
+
+   IV ćwiartka to praca fotowoltaiczna, czyli oddawanie energii.
+
+72. Przez diodę (n = 1) płynie prąd stały 1 mA. Rezystancja dynamiczna r_d:
+
+   **Odpowiedź:** 26 Ω
+
+   $r_d = nU_T/I_D = 26\ \mathrm{mV}/1\ \mathrm{mA}$.
+
+73. r_d = 26 Ω, R_g = 50 Ω, sygnał 10 mV, R_B pomijamy. Amplituda na diodzie:
+
+   **Odpowiedź:** ok. 3,4 mV
+
+   Dzielnik: $10\cdot26/(26+50) \approx 3{,}4$ mV.
+
+74. Jaka jest właściwa kolejność analizy?
+
+   **Odpowiedź:** DC, parametry małosygnałowe, AC, suma
+
+   Parametry $r_d$, $g_m$ i $r_\pi$ zależą od prądu stałego, więc trzeba go znać najpierw.
+
+75. $\alpha_F = 0{,}99$. Ile wynosi β?
+
+   **Odpowiedź:** 99
+
+   $\beta = \alpha_F/(1-\alpha_F) = 0{,}99/0{,}01$.
+
+76. Z czego składa się model Ebersa–Molla?
+
+   **Odpowiedź:** Z dwóch diod i dwóch sterowanych źródeł prądowych
+
+   Diody odpowiadają złączom, a źródła to $\alpha_F I_{DE}$ i $\alpha_R I_{DC}$.
+
+77. V_CC = 10 V, R_L = 1 kΩ, β = 100. Najmniejszy prąd bazy do nasycenia:
+
+   **Odpowiedź:** 0,1 mA
+
+   $I_{C\,sat} = 10$ mA, a $I_{B\,min} = 10/100 = 0{,}1$ mA.
+
+78. $I_{B\,min} = 0{,}1$ mA, $R_B = 20$ kΩ. Jakie napięcie wejściowe wystarczy do nasycenia?
+
+   **Odpowiedź:** 2,7 V
+
+   $V_{we\,sat} = I_{B\,min}R_B + 0{,}7 = 2 + 0{,}7$ V.
+
+79. I_C = 2,6 mA. Transkonduktancja g_m (U_T = 26 mV):
+
+   **Odpowiedź:** 100 mA/V
+
+   $g_m = I_C/U_T = 2{,}6/0{,}026 = 100$ mA/V.
+
+80. V_A = 100 V, I_C = 1 mA. Rezystancja wyjściowa r_ce:
+
+   **Odpowiedź:** 100 kΩ
+
+   $r_{ce} = V_A/I_C = 100/0{,}001$.
+
+81. Rezystancja wejściowa wzmacniacza WE z rezystorem R_B:
+
+   **Odpowiedź:** $R_B \parallel r_\pi$
+
+   $R_C \parallel r_{ce}$ to rezystancja wyjściowa.
+
+82. Źródło prądowe: V_B = 2,7 V, R_E = 1 kΩ. Prąd kolektora to około:
+
+   **Odpowiedź:** 2 mA
+
+   $V_E = 2{,}7 - 0{,}7 = 2$ V, a $I_C \approx I_E = V_E/R_E$.
+
+83. Zakładamy stan aktywny, a z obliczeń wychodzi $V_{CE} = -40$ V. W jakim stanie jest tranzystor?
+
+   **Odpowiedź:** W nasyceniu
+
+   Takie napięcie jest niemożliwe, więc założenie było błędne: prąd ogranicza obwód kolektora.
+
+84. V_GS = 3 V, V_TH = 1 V, V_DS = 1 V. Zakres pracy nMOS:
+
+   **Odpowiedź:** triodowy
+
+   $V_{GS} - V_{TH} = 2$ V, a $V_{DS} = 1$ V jest mniejsze.
+
+85. K = 1 mA/V², V_GS = 3 V, V_TH = 1 V, nasycenie. Prąd drenu:
+
+   **Odpowiedź:** 4 mA
+
+   $1\cdot(3-1)^2 = 4$ mA.
+
+86. Jak na symbolu odróżnić MOSFET wzbogacany od zubażanego?
+
+   **Odpowiedź:** Wzbogacany ma kanał przerywany, zubażany ciągły
+
+   Linia przerywana: bez napięcia na bramce kanału nie ma.
+
+87. K = 10 mA/V², V_TH = 1 V, V_GS = 5 V. Rezystancja włączonego klucza:
+
+   **Odpowiedź:** 12,5 Ω
+
+   $1/(2\cdot0{,}01\cdot4) = 12{,}5$ Ω.
+
+88. I_D = 4 mA, K = 1 mA/V². Transkonduktancja:
+
+   **Odpowiedź:** 4 mA/V
+
+   $g_m = 2\sqrt{K I_D} = 2\sqrt4 = 4$ mA/V.
+
+89. λ = 0,01 V⁻¹, I_D = 1 mA. Rezystancja wyjściowa r_ds:
+
+   **Odpowiedź:** 100 kΩ
+
+   $r_{ds} = 1/(\lambda I_D) = 1/(0{,}01\cdot0{,}001)$.
+
+90. Co dzieje się na wyjściu, gdy sygnał podamy na wejście (−)?
+
+   **Odpowiedź:** Jest odwrócony
+
+   Dlatego wejście (−) nazywa się odwracającym.
+
+91. A = 10⁵, zasilanie ±10 V. Jakie napięcie różnicowe wystarczy do nasycenia wyjścia?
+
+   **Odpowiedź:** 0,1 mV
+
+   $10/10^5 = 10^{-4}$ V = 0,1 mV.
+
+92. A = 10⁶, $A_{Vcm} = 10$. CMRR w decybelach:
+
+   **Odpowiedź:** 100 dB
+
+   $10^6/10 = 10^5$, a $20\log10^5 = 100$ dB.

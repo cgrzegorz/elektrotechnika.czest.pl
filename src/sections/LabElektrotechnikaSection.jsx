@@ -4,6 +4,8 @@ import LabFig from '../components/labelektro/LabFig.jsx'
 import Play from '../components/labelektro/Play.jsx'
 import Kropek from '../components/elektronika/Kropek.jsx'
 import Gnome, { GnomeFigure } from '../components/Gnome.jsx'
+import AbcdTest from '../components/AbcdTest.jsx'
+import TEST from '../data/testy/labelektro.js'
 import { Rich, Tex } from '../components/MathText.jsx'
 import { Block, TeleSwitch } from './DiodyTranzystorySection.jsx'
 import { loadTele, saveTele } from '../lib/tele.js'
@@ -26,6 +28,7 @@ const TABS = [
   ['nauka', 'Nauka'],
   ['kartki', 'Kartki na 5 minut'],
   ['proba', 'Próba na czas'],
+  ['test', 'Test'],
   ['sciaga', 'Ściąga'],
 ]
 const PASS = 80
@@ -412,6 +415,7 @@ function Home({ go, prog }) {
             <button className="btn primary big" onClick={() => go('nauka', nextT.id)}>Nauka ({read}/{TOPICS.length})</button>
             <button className="btn big" onClick={() => go('kartki')}>Kartki na 5 minut ({SHEETS.length})</button>
             <button className="btn big" onClick={() => go('proba')}>Próba na czas ({ok}/{SHEETS.length} umiem)</button>
+            <button className="btn big" onClick={() => go('test')}>Test ABCD ({TEST.Q.length} pytań)</button>
           </div>
         </div>
         <div className="hero-gnome">
@@ -481,6 +485,7 @@ export default function LabElektrotechnikaSection({ page, id, go }) {
   else if (page === 'nauka') body = <TopicList go={go} prog={prog} />
   else if (page === 'kartki') body = <Kartki key={id} id={id} go={go} prog={prog} />
   else if (page === 'proba') body = <Proba prog={prog} save={save} go={go} />
+  else if (page === 'test') body = <AbcdTest test={TEST} />
   else if (page === 'sciaga') body = <Cheat />
   else body = <Home go={go} prog={prog} />
 
