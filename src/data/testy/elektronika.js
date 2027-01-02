@@ -91,7 +91,7 @@ export const LAB_EXTRA = pack([
   ['stabilizator', r`LM317: R_1 = 240 Ω, R_2 = 720 Ω. Napięcie wyjściowe:`, ['5 V', '3,75 V', '1,67 V', '1,25 V'], r`$1{,}25(1 + 720/240) = 1{,}25\cdot4 = 5$ V.`],
   ['stabilizator', 'Jakie napięcie daje układ 7905?', ['−5 V', '+5 V', '+9 V', '−9,05 V'], '79xx to stabilizatory napięć ujemnych, a 78xx dodatnich.'],
   ['stabilizator', 'Po co przy 78xx daje się kondensatory blisko wyprowadzeń?', ['Żeby zapobiec wzbudzaniu się układu', 'Żeby podnieść napięcie wyjściowe', 'Żeby ograniczyć prąd zwarcia', 'Żeby odwrócić fazę'], 'Typowo ok. 0,33 μF na wejściu i 0,1 μF na wyjściu.'],
-  ['stabilizator', r`Jak wyznacza się rezystancję wyjściową na laboratorium?`, [r`Z charakterystyki U_wy = f(I_wy) przy stałym U_we`, r`Z charakterystyki U_wy = f(U_we) przy stałym I_wy`, 'Omomierzem na wyjściu', 'Z pomiaru temperatury'], r`Z drugiej charakterystyki liczy się współczynnik S_U i napięcie zapasu.`],
+  ['stabilizator', r`Jak wyznacza się rezystancję wyjściową na laboratorium?`, [r`Z charakterystyki U_wy = f(I_wy) przy stałym U_we`, r`Z charakterystyki U_wy = f(U_we) przy stałym I_wy`, 'Omomierzem na wyjściu', 'Z pomiaru temperatury'], r`Z charakterystyki U_wy = f(U_we) liczy się współczynnik S_U i napięcie zapasu.`],
 ])
 
 // Zaliczenie wykładu – diody, tranzystory, wzmacniacze operacyjne

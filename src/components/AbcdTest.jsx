@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import Gnome from './Gnome.jsx'
 import { Rich } from './MathText.jsx'
+import { mixOpts, rememberPlace, shuffle } from '../lib/mix.js'
 
 // Test ABCD używany w wielu działach. Dane: src/data/testy/*.js
 //   { key, topics: [[id, nazwa]], Q: [[temat, źródło, pytanie, [poprawna, zła, zła, zła], wyjaśnienie]] }
@@ -16,19 +17,10 @@ const loadAll = () => {
   }
 }
 
-const shuffle = (arr) => {
-  const a = arr.slice()
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1))
-    ;[a[i], a[j]] = [a[j], a[i]]
-  }
-  return a
-}
-
 const SAMPLE = 20
 
 function Run({ name, questions, topicName, done, onAnswer, onExit, onRepeat }) {
-  const [list] = useState(() => shuffle(questions).map((q) => ({ q, order: shuffle([0, 1, 2, 3]) })))
+  const [list] = useState(() => shuffle(questions).map((q) => ({ q, order: mixOpts(q[2], 4, 0) })))
   const [i, setI] = useState(0)
   const [pick, setPick] = useState(null)
   const [wrong, setWrong] = useState([])
@@ -71,6 +63,7 @@ function Run({ name, questions, topicName, done, onAnswer, onExit, onRepeat }) {
   const choose = (j) => {
     if (answered) return
     setPick(j)
+    rememberPlace(q[2], order.indexOf(0))
     if (j !== 0) setWrong([...wrong, q])
     onAnswer(q, j === 0)
   }

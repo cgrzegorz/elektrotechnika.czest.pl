@@ -13,7 +13,7 @@ export default {
     ['5', 'Ćw. 5 – energia i licznik'],
   ],
   Q: [
-    ['1a', '1a.1', 'Co wchodzi w skład zasilacza stabilizowanego?', ['Transformator, prostownik, filtr i stabilizator', 'Transformator, silnik i prądnica', 'Cewka, magnes i wskazówka', 'Dzielnik, przetwornik A/C i dekoder'], 'Trzecia odpowiedź to miernik magnetoelektryczny, a czwarta woltomierz cyfrowy.'],
+    ['1a', '1a.1', 'Co wchodzi w skład zasilacza stabilizowanego?', ['Transformator, prostownik, filtr i stabilizator', 'Transformator, silnik i prądnica', 'Cewka, magnes i wskazówka', 'Dzielnik, przetwornik A/C i dekoder'], 'Cewka, magnes i wskazówka to miernik magnetoelektryczny, a przetwornik A/C z dekoderem to woltomierz cyfrowy.'],
     ['1a', '1a.1', r`Zgodnie ze wzorem $S = \frac{\Delta U_{wy}}{\Delta U_{we}}\cdot\frac{U_{we}}{U_{wy}}$ lepsze jest źródło, które ma:`, ['mniejsze S', 'większe S', 'S równe 1', 'S ujemne'], 'Małe S oznacza, że wahania wejścia prawie nie przechodzą na wyjście.'],
     ['1a', '1a.1', 'Które źródło napięcia stałego służy do sprawdzania mierników?', ['Kalibrator', 'Zasilacz niestabilizowany', 'Prostownik jednopołówkowy', 'Akumulator'], 'Ma bardzo małą niepewność i nastawia się je cyfrowo.'],
     ['1a', '1a.2', 'Co pojawia się na charakterystyce złącza Josephsona napromieniowanego mikrofalami?', ['Schodki o ściśle określonym napięciu', 'Parabola', 'Pętla histerezy', 'Jedno maksimum'], r`$U_n = n\frac{h}{2e}f$, gdzie $n$ to numer schodka.`],
@@ -77,7 +77,7 @@ export default {
     ['4', '4.1', 'Dlaczego miernik elektromagnetyczny mierzy także prąd przemienny?', ['Bo moment zależy od kwadratu prądu', 'Bo ma prostownik', 'Bo ma magnes trwały', 'Bo ma skalę liniową'], 'Kwadrat jest zawsze dodatni. Dlatego też skala jest nierównomierna.'],
     ['4', '4.2', 'Jak działa amperomierz cyfrowy?', ['Mierzy spadek napięcia na boczniku', 'Zlicza obroty tarczy', 'Mierzy siłę działającą na cewkę', 'Porównuje prąd z ogniwem Westona'], r`$I = U_b/R_b$. Reszta działa jak woltomierz cyfrowy.`],
     ['4', '4.2', r`Bocznik $0{,}1\ \Omega$, napięcie na nim 50 mV. Prąd:`, ['0,5 A', '5 A', '5 mA', '2 A'], r`$0{,}05/0{,}1 = 0{,}5$ A.`],
-    ['4', '4.3', 'Ile cewek ma ustrój elektrodynamiczny?', ['Dwie: nieruchomą i ruchomą', 'Jedną ruchomą i magnes', 'Jedną nieruchomą i rdzeń', 'Trzy'], 'Druga odpowiedź to ustrój magnetoelektryczny, trzecia elektromagnetyczny.'],
+    ['4', '4.3', 'Ile cewek ma ustrój elektrodynamiczny?', ['Dwie: nieruchomą i ruchomą', 'Jedną ruchomą i magnes', 'Jedną nieruchomą i rdzeń', 'Trzy'], 'Ruchomą cewkę i magnes ma ustrój magnetoelektryczny, a nieruchomą cewkę i rdzeń elektromagnetyczny.'],
     ['4', '4.3', 'Najważniejsze zastosowanie ustroju elektrodynamicznego to:', ['watomierz', 'termometr', 'licznik impulsów', 'omomierz'], r`Wychylenie jest proporcjonalne do $UI\cos\varphi$.`],
     ['4', '4.4', 'Jak włącza się uzwojenie pierwotne przekładnika prądowego?', ['Szeregowo w obwód', 'Równolegle do odbiornika', 'Do zacisków źródła', 'Przez kondensator'], 'Ma mało zwojów, bo płynie przez nie duży prąd.'],
     ['4', '4.4', 'Jaki jest typowy znamionowy prąd wtórny przekładnika prądowego?', ['5 A lub 1 A', '100 A', '50 mA', '20 A'], 'Dzięki temu mierniki mogą być znormalizowane.'],

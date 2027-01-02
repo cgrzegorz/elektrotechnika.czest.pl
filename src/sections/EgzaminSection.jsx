@@ -5,6 +5,7 @@ import { CALC, calcById, toOptions, checkNum } from '../data/egzamin/calc.js'
 import { CHAPTERS, chapterById } from '../data/egzamin/chapters.js'
 import Gnome, { GnomeFigure } from '../components/Gnome.jsx'
 import { Rich, Tex } from '../components/MathText.jsx'
+import { mixOpts, rememberPlace, shuffle } from '../lib/mix.js'
 
 // Dział: Elektrotechnika › Egzamin z wykładu (30 pytań × 1 minuta).
 
@@ -26,20 +27,11 @@ const TABS = [
   ['sciaga', 'Ściąga (żółte)'],
 ]
 
-const shuffle = (arr) => {
-  const a = arr.slice()
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1))
-    ;[a[i], a[j]] = [a[j], a[i]]
-  }
-  return a
-}
-
 // ---------------------------------------------------------------------------
 // Budowanie pytań
 // ---------------------------------------------------------------------------
 function fromQuestion(q) {
-  const order = shuffle(q.opts.map((_, j) => j))
+  const order = mixOpts(q.id, q.opts.length, q.a)
   return { id: q.id, t: q.t, calc: false, must: q.must, q: q.q, opts: order.map((j) => q.opts[j]), a: order.indexOf(q.a), why: q.why }
 }
 
@@ -48,7 +40,7 @@ function fromCalc(g, typed) {
   const base = { id: 'g:' + g.id, t: g.t, calc: true, title: g.title, q: task.q, why: task.sol }
   if (typed && task.kind === 'num') return { ...base, input: task }
   const { opts, a } = toOptions(task)
-  const order = shuffle(opts.map((_, j) => j))
+  const order = mixOpts(base.id, opts.length, a)
   return { ...base, opts: order.map((j) => opts[j]), a: order.indexOf(a) }
 }
 
@@ -134,7 +126,7 @@ function QuestionCard({ item, answer, setAnswer, locked, showResult, live = fals
             if (showResult) cls = j === item.a ? ' right' : j === answer ? ' wrong' : ' dim'
             else if (j === answer) cls = ' picked'
             return (
-              <button key={j} className={'opt' + cls} disabled={locked} onClick={() => setAnswer(j)}>
+              <button key={j} className={'opt' + cls} disabled={locked} onClick={() => { rememberPlace(item.id, item.a); setAnswer(j) }}>
                 <span className="opt-l">{'ABCD'[j]}</span>
                 <span><Rich>{o}</Rich></span>
               </button>

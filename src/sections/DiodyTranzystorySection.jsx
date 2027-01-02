@@ -1,4 +1,4 @@
-import { createContext, useContext, useMemo, useState } from 'react'
+import { createContext, useContext, useState } from 'react'
 import * as DT from '../data/elektronika/diodyTranzystory.js'
 import { TELE, DICT, shortFor } from '../data/elektronika/teletubis.js'
 import Kropek from '../components/elektronika/Kropek.jsx'
@@ -7,6 +7,7 @@ import Water from '../components/elektronika/Water.jsx'
 import { loadTele, saveTele } from '../lib/tele.js'
 import Gnome, { GnomeFigure } from '../components/Gnome.jsx'
 import { Rich, Tex } from '../components/MathText.jsx'
+import { mixOpts, rememberPlace, shuffle } from '../lib/mix.js'
 import Schem, { Symbols } from '../components/elektronika/Schem.jsx'
 import { FigPlot, TransistorTree, EbersMoll, HybridPi, MosSmallSignal, OpAmp } from '../components/elektronika/Figures.jsx'
 
@@ -217,33 +218,25 @@ function Chapter({ ch, go, markRead }) {
 // ---------------------------------------------------------------------------
 // Pytania (quiz)
 // ---------------------------------------------------------------------------
-const shuffle = (arr, seed) => {
-  const a = arr.slice()
-  let s = seed
-  for (let i = a.length - 1; i > 0; i--) {
-    s = (s * 9301 + 49297) % 233280
-    const j = Math.floor((s / 233280) * (i + 1))
-    ;[a[i], a[j]] = [a[j], a[i]]
-  }
-  return a
-}
-
 function Quiz({ prog, save }) {
   const { QUIZ, quizModes = [], quizIntro } = useD()
   const [mode, setMode] = useState(null)
-  const [seed, setSeed] = useState(1)
   const [i, setI] = useState(0)
   const [pick, setPick] = useState(null)
   const [score, setScore] = useState(0)
 
-  const list = useMemo(() => {
-    const m = quizModes.find((x) => x.id === mode)
-    const base = m ? QUIZ.filter(m.f) : QUIZ
-    return shuffle(base, seed).map((q, k) => {
-      const order = shuffle(q.opts.map((_, j) => j), seed * 31 + k)
-      return { ...q, order }
-    })
-  }, [mode, seed, QUIZ, quizModes])
+  const [list, setList] = useState([])
+  const draw = (id) => {
+    const m = quizModes.find((x) => x.id === id)
+    return shuffle(m ? QUIZ.filter(m.f) : QUIZ).map((q) => ({ ...q, order: mixOpts(q.q, q.opts.length, q.a) }))
+  }
+  const restart = (m = mode) => {
+    setMode(m)
+    setList(draw(m))
+    setI(0)
+    setPick(null)
+    setScore(0)
+  }
 
   if (!mode) {
     return (
@@ -252,23 +245,15 @@ function Quiz({ prog, save }) {
         <div className="card quiz-start">
           <Gnome text={quizIntro(QUIZ)} mood="happy" compact />
           <div className="hero-btns">
-            <button className="btn primary big" onClick={() => setMode('all')}>Wszystkie pytania ({QUIZ.length})</button>
+            <button className="btn primary big" onClick={() => restart('all')}>Wszystkie pytania ({QUIZ.length})</button>
             {quizModes.map((m) => (
-              <button key={m.id} className="btn big" onClick={() => setMode(m.id)}>{m.label} ({QUIZ.filter(m.f).length})</button>
+              <button key={m.id} className="btn big" onClick={() => restart(m.id)}>{m.label} ({QUIZ.filter(m.f).length})</button>
             ))}
           </div>
           {prog.quizBest > 0 && <p className="small muted">Najlepszy wynik (wszystkie pytania): {prog.quizBest}/{QUIZ.length}</p>}
         </div>
       </div>
     )
-  }
-
-  const restart = (m = mode) => {
-    setMode(m)
-    setSeed((s) => s + 1)
-    setI(0)
-    setPick(null)
-    setScore(0)
   }
 
   if (i >= list.length) {
@@ -296,6 +281,7 @@ function Quiz({ prog, save }) {
   const choose = (j) => {
     if (answered) return
     setPick(j)
+    rememberPlace(q.q, q.order.indexOf(q.a))
     if (j === q.a) setScore((s) => s + 1)
   }
   const nextQ = () => {

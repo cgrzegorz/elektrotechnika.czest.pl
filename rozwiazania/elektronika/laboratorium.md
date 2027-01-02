@@ -1637,4 +1637,4 @@ Stabilizator z wtórnikiem emiterowym: $U_Z = 6{,}2$ V, $\beta = 50$, prąd obci
 
    **Odpowiedź:** Z charakterystyki U_wy = f(I_wy) przy stałym U_we
 
-   Z drugiej charakterystyki liczy się współczynnik S_U i napięcie zapasu.
+   Z charakterystyki U_wy = f(U_we) liczy się współczynnik S_U i napięcie zapasu.

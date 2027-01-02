@@ -11,7 +11,7 @@ const RAW = [
     'cewki są połączone galwanicznie we wspólnym węźle',
     'obie cewki mają jednakową indukcyjność własną',
     'strumień magnetyczny jest skojarzony wyłącznie z cewką, która go wytworzyła',
-  ], 0, 'Definicja z wykładu 1: część strumienia jednej cewki przenika do drugiej i – dzięki indukcyjności wzajemnej M – wywołuje w niej dodatkową siłę elektromotoryczną. Ostatnia odpowiedź opisuje sytuację BEZ sprzężenia.', true],
+  ], 0, 'Definicja z wykładu 1: część strumienia jednej cewki przenika do drugiej i – dzięki indukcyjności wzajemnej M – wywołuje w niej dodatkową siłę elektromotoryczną. Jeśli strumień każdej cewki przenika tylko jej własne zwoje, sprzężenia NIE ma.', true],
   ['osm', 'Indukcyjność wzajemną dwóch cewek wyraża wzór:', [
     '$M = k\\sqrt{L_1 L_2}$', '$M = k\\,(L_1 + L_2)$', '$M = \\dfrac{\\sqrt{L_1 L_2}}{k}$', '$M = k\\,L_1 L_2$',
   ], 0, '$M = k\\sqrt{L_1L_2}$, gdzie k – współczynnik sprzężenia. Przy k = 1 indukcyjność wzajemna jest średnią geometryczną indukcyjności własnych.', true],
