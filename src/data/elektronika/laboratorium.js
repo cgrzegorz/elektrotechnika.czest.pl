@@ -144,7 +144,7 @@ export const THEORY = [
       { h: 'Mostek Graetza (prostownik dwupołówkowy)' },
       { p: 'Cztery diody połączone tak, że ujemna połówka nie przepada, tylko zostaje **odwrócona**. Do zacisków **A** i **B** podłączamy napięcie przemienne, a z wyjścia bierzemy napięcie, które ma plus **zawsze po tej samej stronie**.' },
       { schem: { type: 'graetz', p: {} } },
-      { p: 'Jak to zapamiętać: wszystkie diody „patrzą” w stronę plusa wyjścia. **D₁ i D₂** doprowadzają prąd do plusa, a **D₃ i D₄** odbierają go z minusa. (Łuk na rysunku oznacza, że przewody się krzyżują, ale nie są połączone).' },
+      { p: 'Jak to zapamiętać: mostek rysuje się jako **romb**: na górze i na dole wchodzi napięcie przemienne, z prawej jest plus, a z lewej minus. Wszystkie diody „patrzą” w stronę plusa. **D₁ i D₂** doprowadzają prąd do plusa, a **D₃ i D₄** odbierają go z minusa. (Łuk na rysunku oznacza, że przewody się krzyżują, ale nie są połączone).' },
       { p: '**Połówka dodatnia** – plus jest na A. Prąd płynie: A → D₁ → R → D₄ → B. Diody D₂ i D₃ są spolaryzowane zaporowo.' },
       { schem: { type: 'graetz', p: { half: 1 } } },
       { p: '**Połówka ujemna** – plus jest na B. Prąd płynie: B → D₂ → R → D₃ → A. Teraz nie przewodzą D₁ i D₄.' },

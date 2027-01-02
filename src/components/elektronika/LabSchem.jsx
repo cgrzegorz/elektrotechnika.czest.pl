@@ -57,6 +57,28 @@ function LabDiode({ p }) {
 // ---------------------------------------------------------------------------
 // 1b. Mostek Graetza. half = 1 (plus na A) / 2 (plus na B) podświetla drogę prądu; bez half – sam schemat.
 // ---------------------------------------------------------------------------
+// Ramiona rombu: [od, do] zgodnie z kierunkiem przewodzenia; A u góry, B na dole, minus z lewej, plus z prawej.
+const ROMB = { A: [190, 34], B: [190, 190], P: [268, 112], M: [112, 112] }
+
+/** Ramię mostka: przewód od–do z diodą pośrodku, obróconą o ±45°. */
+function Arm({ from, to, label, lx, ly, anchor }) {
+  const [x1, y1] = ROMB[from]
+  const [x2, y2] = ROMB[to]
+  const x = (x1 + x2) / 2
+  const y = (y1 + y2) / 2
+  const s = y2 > y1 ? 1 : -1
+  return (
+    <g>
+      <Wire pts={[[x1, y1], [x - 8.5, y - 8.5 * s]]} />
+      <Wire pts={[[x + 8.5, y + 8.5 * s], [x2, y2]]} />
+      <g transform={`rotate(${45 * s} ${x} ${y})`}>
+        <Diode x={x} y={y} dir="right" />
+      </g>
+      <L x={lx} y={ly} t={label} anchor={anchor} small />
+    </g>
+  )
+}
+
 function Graetz({ p }) {
   const a = p.half === 1
   const b = p.half === 2
@@ -64,58 +86,42 @@ function Graetz({ p }) {
   const dim = (x) => (p.half && !x ? { opacity: 0.3 } : undefined)
   const way = a || b
   return (
-    <svg viewBox="-20 0 400 222" className="circuit">
-      {/* gałąź A: D1 (do plusa) i D3 (od minusa) */}
-      <g className={on(a)} style={dim(a)}>
-        <Wire pts={[[150, 85], [150, 67]]} />
-        <Diode x={150} y={55} dir="up" label="D_1" lx={132} anchor="end" />
-        <Wire pts={[[150, 43], [150, 25], [230, 25]]} />
-      </g>
+    <svg viewBox="-34 0 454 254" className="circuit">
       <g className={on(b)} style={dim(b)}>
-        <Wire pts={[[230, 195], [150, 195], [150, 177]]} />
-        <Diode x={150} y={165} dir="up" label="D_3" lx={132} anchor="end" />
-        <Wire pts={[[150, 153], [150, 85]]} />
-      </g>
-      {/* gałąź B: D2 (do plusa) i D4 (od minusa) */}
-      <g className={on(b)} style={dim(b)}>
-        <Wire pts={[[230, 135], [230, 67]]} />
-        <Diode x={230} y={55} dir="up" label="D_2" lx={248} />
-        <Wire pts={[[230, 43], [230, 25]]} />
+        <Arm from="B" to="P" label="D_2" lx={246} ly={170} />
+        <Arm from="M" to="A" label="D_3" lx={134} ly={64} anchor="end" />
       </g>
       <g className={on(a)} style={dim(a)}>
-        <Wire pts={[[230, 195], [230, 177]]} />
-        <Diode x={230} y={165} dir="up" label="D_4" lx={248} />
-        <Wire pts={[[230, 153], [230, 135]]} />
+        <Arm from="A" to="P" label="D_1" lx={246} ly={64} />
+        <Arm from="M" to="B" label="D_4" lx={134} ly={170} anchor="end" />
       </g>
       {/* źródło i odbiornik – w obu połówkach na drodze prądu */}
       <g className={on(way)}>
-        <Wire pts={[[50, 94], [50, 85], [150, 85]]} />
-        <path d="M 50 126 V 135 H 142 A 8 8 0 0 1 158 135 H 230" className="c-wire" />
-        <Wire pts={[[230, 25], [310, 25], [310, 92]]} />
-        <Res x={310} y={110} v label="R" lx={296} anchor="end" />
-        <Wire pts={[[310, 128], [310, 195], [230, 195]]} />
-        <Dot x={150} y={85} />
-        <Dot x={230} y={135} />
-        <Dot x={230} y={25} />
-        <Dot x={230} y={195} />
+        <Wire pts={[[30, 96], [30, 34], [190, 34]]} />
+        <path d="M 30 128 V 190 H 72 A 8 8 0 0 1 88 190 H 190" className="c-wire" />
+        <Wire pts={[[268, 112], [340, 112], [340, 152]]} />
+        <Res x={340} y={170} v label="R" lx={326} anchor="end" />
+        <Wire pts={[[340, 188], [340, 228], [80, 228], [80, 112], [112, 112]]} />
+        {Object.entries(ROMB).map(([k, [x, y]]) => <Dot key={k} x={x} y={y} />)}
       </g>
-      <Src x={50} y={110} ac label="U_we" />
-      <text x={100} y={78} textAnchor="middle" className="c-phase">{a ? 'A (+)' : b ? 'A (−)' : 'A'}</text>
-      <text x={100} y={152} textAnchor="middle" className="c-phase">{a ? 'B (−)' : b ? 'B (+)' : 'B'}</text>
-      <text x={322} y={29} className="c-phase">+</text>
-      <text x={322} y={199} className="c-phase">−</text>
-      <VArrow x1={352} y1={180} x2={352} y2={42} label="U_wy" lx={342} ly={115} />
+      <Src x={30} y={112} ac label="U_we" />
+      <text x={190} y={22} textAnchor="middle" className="c-phase">{a ? 'A (+)' : b ? 'A (−)' : 'A'}</text>
+      <text x={190} y={211} textAnchor="middle" className="c-phase">{a ? 'B (−)' : b ? 'B (+)' : 'B'}</text>
+      <text x={280} y={104} textAnchor="middle" className="c-phase">+</text>
+      <text x={100} y={104} textAnchor="middle" className="c-phase">−</text>
+      <VArrow x1={385} y1={220} x2={385} y2={120} label="U_wy" lx={380} ly={174} />
       {way && (
         <>
-          <Arrow x={270} y={25} dir="right" />
-          <Arrow x={310} y={65} dir="down" label="I" lx={296} ly={70} anchor="end" />
-          <Arrow x={270} y={195} dir="left" />
-          <Arrow x={85} y={85} dir={a ? 'right' : 'left'} />
-          <Arrow x={85} y={135} dir={a ? 'left' : 'right'} />
+          <Arrow x={308} y={112} dir="right" />
+          <Arrow x={340} y={136} dir="down" label="I" lx={326} ly={141} anchor="end" />
+          <Arrow x={210} y={228} dir="left" />
+          <Arrow x={80} y={150} dir="up" />
+          <Arrow x={110} y={34} dir={a ? 'right' : 'left'} />
+          <Arrow x={52} y={190} dir={a ? 'left' : 'right'} />
         </>
       )}
       {way && (
-        <L x={180} y={217} t={a ? 'połówka dodatnia: przewodzą D_1 i D_4' : 'połówka ujemna: przewodzą D_2 i D_3'} anchor="middle" small cls="muted-t" />
+        <L x={190} y={248} t={a ? 'połówka dodatnia: przewodzą D_1 i D_4' : 'połówka ujemna: przewodzą D_2 i D_3'} anchor="middle" small cls="muted-t" />
       )}
     </svg>
   )
