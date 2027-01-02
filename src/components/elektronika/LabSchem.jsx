@@ -55,6 +55,73 @@ function LabDiode({ p }) {
 }
 
 // ---------------------------------------------------------------------------
+// 1b. Mostek Graetza. half = 1 (plus na A) / 2 (plus na B) podświetla drogę prądu; bez half – sam schemat.
+// ---------------------------------------------------------------------------
+function Graetz({ p }) {
+  const a = p.half === 1
+  const b = p.half === 2
+  const on = (x) => (x ? 'hl' : undefined)
+  const dim = (x) => (p.half && !x ? { opacity: 0.3 } : undefined)
+  const way = a || b
+  return (
+    <svg viewBox="-20 0 400 222" className="circuit">
+      {/* gałąź A: D1 (do plusa) i D3 (od minusa) */}
+      <g className={on(a)} style={dim(a)}>
+        <Wire pts={[[150, 85], [150, 67]]} />
+        <Diode x={150} y={55} dir="up" label="D_1" lx={132} anchor="end" />
+        <Wire pts={[[150, 43], [150, 25], [230, 25]]} />
+      </g>
+      <g className={on(b)} style={dim(b)}>
+        <Wire pts={[[230, 195], [150, 195], [150, 177]]} />
+        <Diode x={150} y={165} dir="up" label="D_3" lx={132} anchor="end" />
+        <Wire pts={[[150, 153], [150, 85]]} />
+      </g>
+      {/* gałąź B: D2 (do plusa) i D4 (od minusa) */}
+      <g className={on(b)} style={dim(b)}>
+        <Wire pts={[[230, 135], [230, 67]]} />
+        <Diode x={230} y={55} dir="up" label="D_2" lx={248} />
+        <Wire pts={[[230, 43], [230, 25]]} />
+      </g>
+      <g className={on(a)} style={dim(a)}>
+        <Wire pts={[[230, 195], [230, 177]]} />
+        <Diode x={230} y={165} dir="up" label="D_4" lx={248} />
+        <Wire pts={[[230, 153], [230, 135]]} />
+      </g>
+      {/* źródło i odbiornik – w obu połówkach na drodze prądu */}
+      <g className={on(way)}>
+        <Wire pts={[[50, 94], [50, 85], [150, 85]]} />
+        <path d="M 50 126 V 135 H 142 A 8 8 0 0 1 158 135 H 230" className="c-wire" />
+        <Wire pts={[[230, 25], [310, 25], [310, 92]]} />
+        <Res x={310} y={110} v label="R" lx={296} anchor="end" />
+        <Wire pts={[[310, 128], [310, 195], [230, 195]]} />
+        <Dot x={150} y={85} />
+        <Dot x={230} y={135} />
+        <Dot x={230} y={25} />
+        <Dot x={230} y={195} />
+      </g>
+      <Src x={50} y={110} ac label="U_we" />
+      <text x={100} y={78} textAnchor="middle" className="c-phase">{a ? 'A (+)' : b ? 'A (−)' : 'A'}</text>
+      <text x={100} y={152} textAnchor="middle" className="c-phase">{a ? 'B (−)' : b ? 'B (+)' : 'B'}</text>
+      <text x={322} y={29} className="c-phase">+</text>
+      <text x={322} y={199} className="c-phase">−</text>
+      <VArrow x1={352} y1={180} x2={352} y2={42} label="U_wy" lx={342} ly={115} />
+      {way && (
+        <>
+          <Arrow x={270} y={25} dir="right" />
+          <Arrow x={310} y={65} dir="down" label="I" lx={296} ly={70} anchor="end" />
+          <Arrow x={270} y={195} dir="left" />
+          <Arrow x={85} y={85} dir={a ? 'right' : 'left'} />
+          <Arrow x={85} y={135} dir={a ? 'left' : 'right'} />
+        </>
+      )}
+      {way && (
+        <L x={180} y={217} t={a ? 'połówka dodatnia: przewodzą D_1 i D_4' : 'połówka ujemna: przewodzą D_2 i D_3'} anchor="middle" small cls="muted-t" />
+      )}
+    </svg>
+  )
+}
+
+// ---------------------------------------------------------------------------
 // 2–3. Tranzystor BJT / MOS – pomiar charakterystyk (układ WE / WS)
 // ---------------------------------------------------------------------------
 function LabTransistor({ p }) {
@@ -421,6 +488,7 @@ function StabIC({ p }) {
 
 export const LAB_SCHEM = {
   'lab-diode': LabDiode,
+  graetz: Graetz,
   'lab-tr': LabTransistor,
   'diff-amp': DiffAmp,
   oa: OaCfg,
@@ -435,6 +503,19 @@ export const LAB_SCHEM = {
 const ax = (s) => <Rich>{s}</Rich>
 
 export const LAB_PLOTS = {
+  // Mostek Graetza: |U_we| pomniejszone o dwa spadki po 0,7 V.
+  graetz: () => (
+    <Plot
+      xr={[0, 4 * Math.PI]}
+      yr={[-10.5, 10.5]}
+      xLabel={ax('t')}
+      yLabel={ax('U')}
+      curves={[
+        { f: (x) => 10 * Math.sin(x), cls: 'pc-ghost', dash: '4 4', label: 'U_we', lx: 5.7, ly: -8.5 },
+        { f: (x) => Math.max(0, Math.abs(10 * Math.sin(x)) - 1.4), cls: 'pc-a', label: 'U_wy', lx: 2.5, ly: 8 },
+      ]}
+    />
+  ),
   // Prądy kolektorów pary różnicowej w funkcji U_d (I_C1 = I_EE / (1 + e^(−U_d/U_T))).
   'diff-transfer': () => (
     <Plot
