@@ -9,6 +9,7 @@ import LabElektrotechnikaSection from './sections/LabElektrotechnikaSection.jsx'
 import EgzaminSection from './sections/EgzaminSection.jsx'
 import MikroZaliczenieSection from './sections/MikroZaliczenieSection.jsx'
 import MetrologiaSection from './sections/MetrologiaSection.jsx'
+import MetrologiaLabSection from './sections/MetrologiaLabSection.jsx'
 import { GnomeFigure } from './components/Gnome.jsx'
 import { Rich } from './components/MathText.jsx'
 
@@ -23,6 +24,7 @@ const SECTION_VIEWS = {
   'elektronika/laboratorium': LabElektronikaSection,
   'mikro/zaliczenie': MikroZaliczenieSection,
   'metrologia/zaliczenie': MetrologiaSection,
+  'metrologia/laboratorium': MetrologiaLabSection,
 }
 
 // Stare adresy (sprzed podziału na przedmioty) prowadzą do działu gwiazda–gwiazda.

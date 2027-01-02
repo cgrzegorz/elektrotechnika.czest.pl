@@ -27,6 +27,7 @@ dist-ssr
 /Materialy_wzorcowe/
 /Metrologia/*
 !/Metrologia/NOTATKI_ze_slajdow.md
+/Metrologia_laboratoria/
 /elektronika/
 /mikrokontrolery/
 /elektrotechnika_zbronski/

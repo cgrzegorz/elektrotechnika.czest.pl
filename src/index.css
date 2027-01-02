@@ -472,6 +472,10 @@ ol.plan li { margin: 3px 0; }
 .met-sheet > li { margin: 12px 0; }
 .met-sheet > li .tag { margin-left: 6px; }
 .met-fcard { grid-column: 1 / -1; }
+.tm-toolbar .met-mode { margin: 0; }
+.ml-figs { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: center; margin: 12px 0; }
+.ml-fig { flex: 1 1 260px; max-width: 340px; margin: 0; text-align: center; }
+.ml-src { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 12px 0; }
 .met-f { min-width: 55%; }
 .met-f .katex-display { margin: 2px 0; text-align: left; }
 .met-f .katex-display > .katex { text-align: left; }

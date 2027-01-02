@@ -34,19 +34,33 @@
 
    **Zastosowania:** prostowniki (mostek Graetza), stabilizatory (Zener), ograniczniki i zabezpieczenia przed odwrotną polaryzacją, dioda gasząca przy cewce przekaźnika, detektory AM, LED i fotodiody, warikapy (strojenie), diody Schottky’ego w przetwornicach.
 
-4. **[Tranzystor bipolarny]** Narysuj układ do wyznaczania charakterystyk tranzystora bipolarnego w układzie WE i opisz procedurę pomiaru.
+4. **[Dioda]** Narysuj mostek Graetza i wyjaśnij jego działanie. Zaznacz drogę prądu w obu połówkach i narysuj przebieg napięcia wyjściowego.
+
+   _(schemat: graetz – w aplikacji)_
+
+   _(schemat: graetz – w aplikacji)_
+
+   Plus na A: prąd płynie A → D₁ → R → D₄ → B. Plus na B: B → D₂ → R → D₃ → A. Przez R prąd płynie zawsze w tę samą stronę, więc ujemna połówka zostaje odwrócona, a nie wycięta.
+
+   _(wykres: graetz – w aplikacji)_
+
+   $$U_{wy\,max} = \sqrt{2}\,U_{sk} - 2\cdot 0{,}7\ \mathrm{V}$$
+
+   Odejmujemy dwa spadki, bo prąd przechodzi zawsze przez dwie diody. Tętnienia mają podwójną częstotliwość sieci (100 Hz), dlatego łatwiej je wygładzić kondensatorem.
+
+5. **[Tranzystor bipolarny]** Narysuj układ do wyznaczania charakterystyk tranzystora bipolarnego w układzie WE i opisz procedurę pomiaru.
 
    _(schemat: lab-tr – w aplikacji)_
 
    Obwód bazy: zasilacz E_B z R_B, mikroamperomierz (I_B), woltomierz (U_BE). Obwód kolektora: zasilacz E_C, miliamperomierz (I_C), woltomierz (U_CE). Wyjściowa: stałe I_B, zmieniamy U_CE, notujemy I_C – powtarzamy dla kilku I_B. Wejściowa: stałe U_CE, zmieniamy E_B, notujemy (U_BE, I_B).
 
-5. **[Tranzystor bipolarny]** Narysuj rodzinę charakterystyk wyjściowych BJT i zaznacz obszary pracy.
+6. **[Tranzystor bipolarny]** Narysuj rodzinę charakterystyk wyjściowych BJT i zaznacz obszary pracy.
 
    _(wykres: bjt-out – w aplikacji)_
 
    I_C = f(U_CE) dla kilku stałych I_B. Przy małym U_CE (≈ 0,2 V) – **nasycenie** (stroma część), dalej płaskie półki – **stan aktywny** (I_C = βI_B), pod krzywą I_B = 0 – **odcięcie**. Ograniczenia: I_C max, U_CE0 max, hiperbola mocy P_max.
 
-6. **[Tranzystor bipolarny]** Wymień stany pracy tranzystora bipolarnego, podaj polaryzację złączy i zastosowania.
+7. **[Tranzystor bipolarny]** Wymień stany pracy tranzystora bipolarnego, podaj polaryzację złączy i zastosowania.
 
    | Stan | BE | BC | Zastosowanie |
    |---|---|---|---|
@@ -55,13 +69,13 @@
    | odcięcia | zaporowo | zaporowo | klucz otwarty, I_C ≈ 0 |
    | inwersyjny | zaporowo | przewodzi | rzadko (TTL) |
 
-7. **[Tranzystor bipolarny]** Porównaj układy pracy WE, WB i WC. Podaj zastosowania tranzystora bipolarnego.
+8. **[Tranzystor bipolarny]** Porównaj układy pracy WE, WB i WC. Podaj zastosowania tranzystora bipolarnego.
 
    **WE**: duże K_u i K_i, odwraca fazę – uniwersalny wzmacniacz. **WB**: K_i ≈ 1, mała R_we, faza zgodna – wzmacniacze w.cz. **WC (wtórnik)**: K_u ≈ 1, duża R_we, mała R_wy – bufor, stopnie wyjściowe.
 
    **Zastosowania:** wzmacniacze, klucze (przekaźnik, LED, silnik), źródła i lustra prądowe, wzmacniacz różnicowy, element regulacyjny stabilizatora, generatory, układy TTL.
 
-8. **[Tranzystor MOS]** Narysuj charakterystyki przejściową i wyjściowe tranzystora MOS z kanałem n i zaznacz zakresy pracy.
+9. **[Tranzystor MOS]** Narysuj charakterystyki przejściową i wyjściowe tranzystora MOS z kanałem n i zaznacz zakresy pracy.
 
    _(wykres: mos-transfer – w aplikacji)_
 
@@ -69,13 +83,13 @@
 
    Przejściowa I_D = f(U_GS): zero do U_TH, potem parabola $I_D = K(U_{GS}-U_{TH})^2$. Wyjściowe I_D = f(U_DS) przy stałym U_GS: zakres liniowy (triodowy) dla $U_{DS} < U_{GS} - U_{TH}$, nasycenie (płaskie) dla $U_{DS} \ge U_{GS} - U_{TH}$; odcięcie dla $U_{GS} < U_{TH}$.
 
-9. **[Tranzystor MOS]** Narysuj układ do wyznaczania charakterystyk MOSFET-a. Czym różni się od układu dla BJT?
+10. **[Tranzystor MOS]** Narysuj układ do wyznaczania charakterystyk MOSFET-a. Czym różni się od układu dla BJT?
 
    _(schemat: lab-tr – w aplikacji)_
 
    W obwodzie bramki nie ma amperomierza – prąd bramki jest praktycznie zerowy (izolowana bramka), mierzymy tylko U_GS. Rezystor R_G chroni bramkę. W obwodzie drenu: E_D, miliamperomierz (I_D), woltomierz (U_DS). Uwaga na ESD.
 
-10. **[Tranzystor MOS]** Wymień stany pracy tranzystora MOS z warunkami i wzorami. Podaj zastosowania.
+11. **[Tranzystor MOS]** Wymień stany pracy tranzystora MOS z warunkami i wzorami. Podaj zastosowania.
 
    | Zakres | Warunek | I_D |
    |---|---|---|
@@ -85,13 +99,13 @@
 
    **Zastosowania:** klucze mocy (przetwornice, PWM silników), bramki logiczne CMOS i pamięci, wzmacniacze o dużej R_we, źródła prądowe, rezystory sterowane napięciem, klucze analogowe.
 
-11. **[Wzmacniacz różnicowy]** Narysuj wzmacniacz różnicowy na tranzystorach bipolarnych i opisz jego budowę.
+12. **[Wzmacniacz różnicowy]** Narysuj wzmacniacz różnicowy na tranzystorach bipolarnych i opisz jego budowę.
 
    _(schemat: diff-amp – w aplikacji)_
 
    Dwa identyczne tranzystory z połączonymi emiterami zasilanymi źródłem prądowym I_EE (lub dużym R_E), jednakowe rezystory kolektorowe R_C, zasilanie symetryczne ±U. Wejścia: bazy (U_1, U_2), wyjścia: kolektory – symetryczne (między kolektorami) lub niesymetryczne (jeden kolektor – masa).
 
-12. **[Wzmacniacz różnicowy]** Opisz zachowanie sygnałów wejściowych i wyjściowych wzmacniacza różnicowego (sygnał różnicowy i wspólny).
+13. **[Wzmacniacz różnicowy]** Opisz zachowanie sygnałów wejściowych i wyjściowych wzmacniacza różnicowego (sygnał różnicowy i wspólny).
 
    $$U_d = U_1 - U_2, \quad U_s = \frac{U_1 + U_2}{2}, \quad U_{wy} = K_r U_d + K_s U_s$$
 
@@ -99,7 +113,7 @@
 
    _(wykres: diff-transfer – w aplikacji)_
 
-13. **[Wzmacniacz różnicowy]** Podaj podstawowe parametry i wzory wzmacniacza różnicowego oraz jego zastosowania.
+14. **[Wzmacniacz różnicowy]** Podaj podstawowe parametry i wzory wzmacniacza różnicowego oraz jego zastosowania.
 
    $$g_m = \frac{I_{EE}}{2U_T}, \quad K_{r\,sym} = g_m R_C, \quad K_{r\,niesym} = \frac{g_m R_C}{2}, \quad K_s \approx \frac{R_C}{2R_E}$$
 
@@ -107,7 +121,7 @@
 
    Inne parametry: napięcie niezrównoważenia (offset), prąd polaryzacji wejść, R_we różnicowa = 2r_π, dryft temperaturowy. **Zastosowania:** stopień wejściowy wzmacniaczy operacyjnych, wzmacniacze pomiarowe (mostki, czujniki), komparatory, ECL, transmisja różnicowa, wzmacniacze prądu stałego.
 
-14. **[Wzmacniacz operacyjny]** Narysuj wzmacniacz odwracający i nieodwracający, wyprowadź wzory na wzmocnienie.
+15. **[Wzmacniacz operacyjny]** Narysuj wzmacniacz odwracający i nieodwracający, wyprowadź wzory na wzmocnienie.
 
    _(schemat: oa – w aplikacji)_
 
@@ -119,7 +133,7 @@
 
    Korzystamy z zasad: U_+ = U_− (zwarcie wirtualne) i brak prądów wejściowych.
 
-15. **[Wzmacniacz operacyjny]** Wymień konfiguracje wzmacniacza operacyjnego z wzorami (sumator, odejmujący, integrator, różniczkujący, wtórnik).
+16. **[Wzmacniacz operacyjny]** Wymień konfiguracje wzmacniacza operacyjnego z wzorami (sumator, odejmujący, integrator, różniczkujący, wtórnik).
 
    $$\text{wtórnik: } K = 1 \qquad \text{sumator: } U_{wy} = -R_f\sum \frac{U_i}{R_i} \qquad \text{odejmujący: } U_{wy} = \frac{R_2}{R_1}(U_2 - U_1)$$
 
@@ -129,7 +143,7 @@
 
    _(schemat: oa – w aplikacji)_
 
-16. **[Wzmacniacz operacyjny]** Podaj parametry wzmacniacza operacyjnego – idealnego i rzeczywistego.
+17. **[Wzmacniacz operacyjny]** Podaj parametry wzmacniacza operacyjnego – idealnego i rzeczywistego.
 
    | Parametr | Idealny | Rzeczywisty |
    |---|---|---|
@@ -143,7 +157,7 @@
 
    $$f_g \approx \frac{GBW}{K}, \qquad f_{max} = \frac{SR}{2\pi U_m}$$
 
-17. **[Stabilizator]** Podaj podstawowe parametry stabilizatora napięcia i wzory, które je definiują.
+18. **[Stabilizator]** Podaj podstawowe parametry stabilizatora napięcia i wzory, które je definiują.
 
    $$S_U = \frac{\Delta U_{we}}{\Delta U_{wy}}\Big|_{I = \mathrm{const}}, \qquad R_{wy} = \left|\frac{\Delta U_{wy}}{\Delta I_{wy}}\right|_{U_{we} = \mathrm{const}}, \qquad \alpha_T = \frac{\Delta U_{wy}}{\Delta T}$$
 
@@ -151,7 +165,7 @@
 
    Do tego: tłumienie tętnień (dB), maks. prąd wyjściowy, zakres napięć wejściowych.
 
-18. **[Stabilizator]** Narysuj stabilizator parametryczny z diodą Zenera, opisz działanie i podaj wzory.
+19. **[Stabilizator]** Narysuj stabilizator parametryczny z diodą Zenera, opisz działanie i podaj wzory.
 
    _(schemat: zener – w aplikacji)_
 
@@ -159,7 +173,7 @@
 
    $$R = \frac{U_{we\,min} - U_Z}{I_{Z\,min} + I_{L\,max}}, \qquad S_U \approx \frac{R}{r_z}, \qquad R_{wy} \approx r_z$$
 
-19. **[Stabilizator]** Narysuj schemat blokowy/ideowy stabilizatora kompensacyjnego i wyjaśnij jego działanie.
+20. **[Stabilizator]** Narysuj schemat blokowy/ideowy stabilizatora kompensacyjnego i wyjaśnij jego działanie.
 
    _(schemat: stab-fb – w aplikacji)_
 
@@ -236,13 +250,70 @@ Napięcie skuteczne z transformatora wynosi $U_{sk} = 12$ V. Oblicz maksymalne n
 
    $$U_m = \sqrt2\cdot 12 = 17\ \mathrm{V}$$
 
-2. **Wyniki**
+2. **Prostownik jednopołówkowy**
 
    $$U_{wy\,max} = 17 - 0{,}7 = 16{,}3\ \mathrm{V}$$
 
-   $$U_{wy\,max} = 17 - 1{,}4 = 15{,}6\ \mathrm{V}$$
+   Na drodze prądu jest jedna dioda.
 
-### 4. β, α i I_E z pomiaru
+3. **Mostek Graetza**
+
+   $$U_{wy\,max} = 17 - 2\cdot 0{,}7 = 15{,}6\ \mathrm{V}$$
+
+   Na drodze prądu są dwie diody: jedna przed odbiornikiem, druga za nim.
+
+### 4. Mostek Graetza – którędy płynie prąd
+
+_Dioda · poziom ★☆☆_
+
+W pewnej chwili napięcie wejściowe mostka wynosi 10 V, a **plus jest na zacisku B**. Diody są krzemowe (0,7 V), $R = 430$ Ω. Które diody przewodzą, jakie jest napięcie na R i jaki płynie prąd?
+
+**Wyniki:**
+
+| Wielkość | Wynik |
+|---|---|
+| przewodzą | D₂ i D₃ |
+| U_wy | 8,6 V |
+| I | 20 mA |
+
+**Rozwiązanie:**
+
+1. **Droga prądu**
+
+   B → D₂ → R → D₃ → A. Diody D₁ i D₄ są spolaryzowane zaporowo.
+
+2. **Napięcie na R**
+
+   $$U_{wy} = 10 - 2\cdot 0{,}7 = 8{,}6\ \mathrm{V}$$
+
+3. **Prąd**
+
+   $$I = \frac{U_{wy}}{R} = \frac{8{,}6\ \mathrm{V}}{430\ \Omega} = 20\ \mathrm{mA}$$
+
+### 5. Dobór transformatora do mostka Graetza
+
+_Dioda · poziom ★★☆_
+
+Na wyjściu mostka Graetza (diody krzemowe, 0,7 V) napięcie ma osiągać w szczycie 15 V. Jaka musi być amplituda $U_m$ i wartość skuteczna $U_{sk}$ napięcia z transformatora?
+
+**Wyniki:**
+
+| Wielkość | Wynik |
+|---|---|
+| U_m | 16,4 V |
+| U_sk | 11,6 V |
+
+**Rozwiązanie:**
+
+1. **Amplituda**
+
+   $$U_m = U_{wy\,max} + 2\cdot 0{,}7 = 15 + 1{,}4 = 16{,}4\ \mathrm{V}$$
+
+2. **Wartość skuteczna**
+
+   $$U_{sk} = \frac{U_m}{\sqrt{2}} = \frac{16{,}4}{\sqrt{2}} = 11{,}6\ \mathrm{V}$$
+
+### 6. β, α i I_E z pomiaru
 
 _Tranzystor bipolarny · poziom ★☆☆_
 
@@ -268,7 +339,7 @@ W układzie do pomiaru charakterystyk zmierzono $I_B = 40$ μA i $I_C = 6$ mA (s
 
    $$\alpha = \frac{I_C}{I_E} = \frac{6}{6{,}04} = 0{,}9934$$
 
-### 5. Ustal stan pracy BJT (aktywny?)
+### 7. Ustal stan pracy BJT (aktywny?)
 
 _Tranzystor bipolarny · poziom ★★☆_
 
@@ -298,7 +369,7 @@ Tranzystor npn: $U_{CC} = 10$ V, $R_C = 1$ kΩ, $R_B = 47$ kΩ, $\beta = 100$, n
 
    $$U_{CE} = U_{CC} - I_C R_C = 10 - 9{,}15 = 0{,}851\ \mathrm{V}$$
 
-### 6. Klucz tranzystorowy – nasycenie
+### 8. Klucz tranzystorowy – nasycenie
 
 _Tranzystor bipolarny · poziom ★★☆_
 
@@ -324,7 +395,7 @@ Wyjście mikrokontrolera ($U_{we} = 5$ V) steruje tranzystorem przez $R_B = 10$ 
 
    Baza „chce” więcej, niż obwód kolektora przepuści → **nasycenie**, U_CE ≈ 0,2 V – klucz zamknięty.
 
-### 7. MOS – zakres pracy, I_D i g_m
+### 9. MOS – zakres pracy, I_D i g_m
 
 _Tranzystor MOS · poziom ★★☆_
 
@@ -350,7 +421,7 @@ MOS z kanałem n, wzbogacany: $K = 0{,}5$ mA/V², $U_{TH} = 2$ V. Ustawiono $U_{
 
    $$g_m = 2\cdot 0{,}5\cdot 2 = 2\ \mathrm{mS}$$
 
-### 8. MOS w zakresie liniowym (klucz)
+### 10. MOS w zakresie liniowym (klucz)
 
 _Tranzystor MOS · poziom ★★☆_
 
@@ -378,7 +449,7 @@ Ten sam tranzystor ($K = 0{,}5$ mA/V², $U_{TH} = 2$ V): $U_{GS} = 5$ V, $U_{DS}
 
    $$R_{DS} = \frac{1}{2\cdot 0{,}5\ \mathrm{mA/V^2}\cdot 3\ \mathrm{V}} = \frac{1}{3\ \mathrm{mS}} = 333\ \Omega$$
 
-### 9. U_TH i K z charakterystyki przejściowej
+### 11. U_TH i K z charakterystyki przejściowej
 
 _Tranzystor MOS · poziom ★★★_
 
@@ -401,7 +472,7 @@ Z pomiaru charakterystyki przejściowej (w nasyceniu): $U_{GS} = 3$ V → $I_D =
 
    $$K = \frac{0{,}5\ \mathrm{mA}}{(3 - 2)^2\ \mathrm{V^2}} = 0{,}5\ \mathrm{mA/V^2}$$
 
-### 10. Wzmacniacz różnicowy – punkt pracy i wzmocnienia
+### 12. Wzmacniacz różnicowy – punkt pracy i wzmocnienia
 
 _Wzmacniacz różnicowy · poziom ★★☆_
 
@@ -429,7 +500,7 @@ Wzmacniacz różnicowy: $I_{EE} = 1$ mA, $R_C = 10$ kΩ, $U_{CC} = 12$ V, $U_T =
 
    $$K_{r\,sym} = g_m R_C = 192, \qquad K_{r\,niesym} = \frac{g_m R_C}{2} = 96{,}2$$
 
-### 11. CMRR wzmacniacza różnicowego
+### 13. CMRR wzmacniacza różnicowego
 
 _Wzmacniacz różnicowy · poziom ★★☆_
 
@@ -452,7 +523,7 @@ Dla wzmacniacza z poprzedniego zadania ($K_{r\,niesym} = 96{,}2$, $R_C = 10$ kΩ
 
    $$\mathrm{CMRR} = \frac{96{,}2}{0{,}1} = 962, \qquad 20\log 962 = 59{,}7\ \mathrm{dB}$$
 
-### 12. Sygnał różnicowy i wspólny na wyjściu
+### 14. Sygnał różnicowy i wspólny na wyjściu
 
 _Wzmacniacz różnicowy · poziom ★★☆_
 
@@ -478,7 +549,7 @@ Na wejścia podano $U_1 = 2{,}005$ V i $U_2 = 1{,}995$ V. Wzmacniacz ma $K_r = 1
 
    Sygnał wspólny 2 V „przecieka” na wyjście jako 0,1 V – to 10% błędu. Dlatego tak ważny jest duży CMRR.
 
-### 13. Wzmacniacz odwracający
+### 15. Wzmacniacz odwracający
 
 _Wzmacniacz operacyjny · poziom ★☆☆_
 
@@ -502,7 +573,7 @@ $R_1 = 10$ kΩ, $R_2 = 100$ kΩ, $U_{we} = 0{,}2$ V. Oblicz wzmocnienie, napięc
 
    $$U_{wy} = -10\cdot0{,}2 = -2\ \mathrm{V}, \qquad R_{we} = R_1 = 10\ \mathrm{k\Omega}$$
 
-### 14. Wzmacniacz nieodwracający i nasycenie
+### 16. Wzmacniacz nieodwracający i nasycenie
 
 _Wzmacniacz operacyjny · poziom ★★☆_
 
@@ -528,7 +599,7 @@ $R_1 = 1$ kΩ, $R_2 = 9$ kΩ, zasilanie ±12 V (przyjmij, że wyjście nasyca si
 
    $$10\cdot1{,}5 = 15\ \mathrm{V} > 12\ \mathrm{V} \Rightarrow U_{wy} = 12\ \mathrm{V}\ \text{(nasycenie)}$$
 
-### 15. Sumator
+### 17. Sumator
 
 _Wzmacniacz operacyjny · poziom ★★☆_
 
@@ -546,7 +617,7 @@ $R_f = 10$ kΩ, $R_1 = 10$ kΩ, $R_2 = 5$ kΩ, $U_1 = 0{,}3$ V, $U_2 = -0{,}2$ V
 
    $$U_{wy} = -10\left(\frac{0{,}3}{10} + \frac{-0{,}2}{5}\right) = -(0{,}3 - 0{,}4) = 0{,}1\ \mathrm{V}$$
 
-### 16. Wzmacniacz odejmujący
+### 18. Wzmacniacz odejmujący
 
 _Wzmacniacz operacyjny · poziom ★☆☆_
 
@@ -564,7 +635,7 @@ $R_1 = R_3 = 10$ kΩ, $R_2 = R_4 = 47$ kΩ, $U_1 = 1{,}0$ V, $U_2 = 1{,}2$ V. Ob
 
    $$U_{wy} = \frac{47}{10}(1{,}2 - 1{,}0) = 4{,}7\cdot0{,}2 = 0{,}94\ \mathrm{V}$$
 
-### 17. Integrator – stałe napięcie na wejściu
+### 19. Integrator – stałe napięcie na wejściu
 
 _Wzmacniacz operacyjny · poziom ★★☆_
 
@@ -589,7 +660,7 @@ Integrator: $R = 10$ kΩ, $C = 100$ nF, w chwili 0 kondensator rozładowany. Na 
 
    $$t_{nas} = \frac{12\ \mathrm{V}}{1\ \mathrm{V/ms}} = 12\ \mathrm{ms}$$
 
-### 18. Pasmo (GBW) i szybkość narastania (SR)
+### 20. Pasmo (GBW) i szybkość narastania (SR)
 
 _Wzmacniacz operacyjny · poziom ★★☆_
 
@@ -612,7 +683,7 @@ Wzmacniacz nieodwracający z $R_1 = 1$ kΩ, $R_2 = 100$ kΩ, wzmacniacz operacyj
 
    $$f_{max} = \frac{0{,}5\cdot10^6\ \mathrm{V/s}}{2\pi\cdot10\ \mathrm{V}} = 7{,}96\ \mathrm{kHz}$$
 
-### 19. Dobór rezystora stabilizatora Zenera
+### 21. Dobór rezystora stabilizatora Zenera
 
 _Stabilizator · poziom ★★☆_
 
@@ -640,7 +711,7 @@ Stabilizator z diodą Zenera $U_Z = 5{,}6$ V. Napięcie wejściowe zmienia się 
 
    Dioda o mocy 0,5 W wystarczy.
 
-### 20. S_U i R_wy z pomiarów
+### 22. S_U i R_wy z pomiarów
 
 _Stabilizator · poziom ★☆☆_
 
@@ -663,7 +734,7 @@ Pomiar stabilizatora: przy stałym obciążeniu zmiana U_we z 12 V na 15 V zmien
 
    $$R_{wy} = \frac{0{,}03\ \mathrm{V}}{0{,}1\ \mathrm{A}} = 0{,}3\ \Omega$$
 
-### 21. LM317 – rezystor, moc strat, sprawność
+### 23. LM317 – rezystor, moc strat, sprawność
 
 _Stabilizator · poziom ★★☆_
 
@@ -691,7 +762,7 @@ LM317 z $R_1 = 240$ Ω ma dawać 9 V. Dobierz R_2. Przy $U_{we} = 15$ V i prądz
 
    3 W to dużo – potrzebny radiator.
 
-### 22. Stabilizator z tranzystorem i Zenerem
+### 24. Stabilizator z tranzystorem i Zenerem
 
 _Stabilizator · poziom ★☆☆_
 
@@ -760,331 +831,355 @@ Stabilizator z wtórnikiem emiterowym: $U_Z = 6{,}2$ V, $\beta = 50$, prąd obci
 
    W mostku prąd płynie zawsze przez dwie diody szeregowo: 2 · 0,7 V = 1,4 V.
 
-8. _[dioda]_ Który parametr katalogowy oznacza maksymalne napięcie wsteczne diody?
+8. _[dioda]_ Ile diod w mostku Graetza przewodzi jednocześnie?
+
+   **Odpowiedź:** dwie
+
+   W każdej połówce przewodzi jedna para: jedna dioda doprowadza prąd do plusa wyjścia, druga odbiera go z minusa. Pozostałe dwie są spolaryzowane zaporowo.
+
+9. _[dioda]_ Co mostek Graetza robi z ujemną połówką sinusoidy?
+
+   **Odpowiedź:** Odwraca ją, więc na wyjściu też jest dodatnia
+
+   Wycina ją prostownik jednopołówkowy. W mostku przewodzi wtedy druga para diod i prąd płynie przez odbiornik w tę samą stronę co poprzednio.
+
+10. _[dioda]_ Transformator daje U_sk = 12 V. Jakie jest maksymalne napięcie na wyjściu mostka Graetza z diodami krzemowymi (0,7 V)?
+
+   **Odpowiedź:** 15,6 V
+
+   $U_m = \sqrt{2}\cdot 12 = 16{,}97$ V, a po odjęciu dwóch diod $16{,}97 - 1{,}4 \approx 15{,}6$ V. Wynik 10,6 V to brak √2, a 16,3 V to odjęcie tylko jednej diody.
+
+11. _[dioda]_ Jaką częstotliwość mają tętnienia na wyjściu mostka Graetza zasilanego z sieci 50 Hz?
+
+   **Odpowiedź:** 100 Hz
+
+   Na jeden okres sinusoidy przypadają dwie „górki”, więc 2 · 50 Hz = 100 Hz. W prostowniku jednopołówkowym jest jedna górka na okres, czyli 50 Hz.
+
+12. _[dioda]_ Który parametr katalogowy oznacza maksymalne napięcie wsteczne diody?
 
    **Odpowiedź:** U_RRM
 
    U_RRM – maks. powtarzalne napięcie wsteczne. U_F – napięcie przewodzenia, t_rr – czas wyłączania.
 
-9. _[dioda]_ Do czego służy dioda włączona równolegle do cewki przekaźnika?
+13. _[dioda]_ Do czego służy dioda włączona równolegle do cewki przekaźnika?
 
    **Odpowiedź:** Do gaszenia przepięcia przy wyłączaniu cewki
 
    Dioda gasząca (zwrotna) zamyka obwód dla prądu cewki po wyłączeniu i chroni tranzystor sterujący przed przepięciem.
 
-10. _[dioda]_ Jak można obejrzeć charakterystykę diody na oscyloskopie?
+14. _[dioda]_ Jak można obejrzeć charakterystykę diody na oscyloskopie?
 
    **Odpowiedź:** W trybie X–Y: napięcie diody na X, napięcie z rezystora pomiarowego (∝ prąd) na Y
 
    Oscyloskop mierzy napięcia, więc prąd zamieniamy na napięcie małym rezystorem szeregowym.
 
-11. _[BJT]_ Charakterystyka wyjściowa tranzystora bipolarnego w układzie WE to:
+15. _[BJT]_ Charakterystyka wyjściowa tranzystora bipolarnego w układzie WE to:
 
    **Odpowiedź:** $I_C = f(U_{CE})$ przy $I_B$ = const
 
    Wyjściowa: prąd kolektora w funkcji U_CE, rodzina krzywych dla kilku stałych I_B.
 
-12. _[BJT]_ Charakterystyka wejściowa BJT (WE) przypomina charakterystykę:
+16. _[BJT]_ Charakterystyka wejściowa BJT (WE) przypomina charakterystykę:
 
    **Odpowiedź:** diody w kierunku przewodzenia
 
    Wejście to złącze baza–emiter, czyli dioda: I_B zaczyna płynąć ok. 0,6–0,7 V.
 
-13. _[BJT]_ Charakterystyka przejściowa I_C = f(I_B) jest w przybliżeniu:
+17. _[BJT]_ Charakterystyka przejściowa I_C = f(I_B) jest w przybliżeniu:
 
    **Odpowiedź:** prostą o nachyleniu β
 
    W stanie aktywnym I_C = βI_B – zależność liniowa, nachylenie to wzmocnienie prądowe.
 
-14. _[BJT]_ Jakie mierniki są w obwodzie bazy przy pomiarze charakterystyk BJT?
+18. _[BJT]_ Jakie mierniki są w obwodzie bazy przy pomiarze charakterystyk BJT?
 
    **Odpowiedź:** mikroamperomierz (I_B) i woltomierz (U_BE)
 
    Prąd bazy jest mały (μA), stąd mikroamperomierz. W obwodzie kolektora: miliamperomierz (I_C) i woltomierz (U_CE).
 
-15. _[BJT]_ W stanie NASYCENIA tranzystora bipolarnego:
+19. _[BJT]_ W stanie NASYCENIA tranzystora bipolarnego:
 
    **Odpowiedź:** oba złącza przewodzą, U_CE ≈ 0,2 V
 
    Nasycenie = oba złącza w kierunku przewodzenia; tranzystor to zamknięty klucz, I_C < βI_B.
 
-16. _[BJT]_ Który stan pracy BJT wykorzystuje się we wzmacniaczu?
+20. _[BJT]_ Który stan pracy BJT wykorzystuje się we wzmacniaczu?
 
    **Odpowiedź:** aktywny (normalny)
 
    Tylko w stanie aktywnym I_C = βI_B – mała zmiana I_B daje proporcjonalną, dużą zmianę I_C.
 
-17. _[BJT]_ Tranzystor jako klucz pracuje na przemian w stanach:
+21. _[BJT]_ Tranzystor jako klucz pracuje na przemian w stanach:
 
    **Odpowiedź:** odcięcia i nasycenia
 
    Odcięcie = klucz otwarty (I_C ≈ 0), nasycenie = klucz zamknięty (U_CE ≈ 0).
 
-18. _[BJT]_ Który układ pracy BJT ma wzmocnienie napięciowe ≈ 1, dużą R_we i małą R_wy?
+22. _[BJT]_ Który układ pracy BJT ma wzmocnienie napięciowe ≈ 1, dużą R_we i małą R_wy?
 
    **Odpowiedź:** WC (wtórnik emiterowy)
 
    Wspólny kolektor: napięcie na emiterze „idzie za” bazą (K_u ≈ 1), prąd wzmacnia β + 1 razy – bufor.
 
-19. _[BJT]_ Który układ pracy BJT odwraca fazę sygnału?
+23. _[BJT]_ Który układ pracy BJT odwraca fazę sygnału?
 
    **Odpowiedź:** WE
 
    We wspólnym emiterze wzrost U_we zwiększa I_C, więc U_CE = U_CC − I_C R_C maleje – przesunięcie 180°.
 
-20. _[BJT]_ Hiperbola mocy maksymalnej na charakterystykach wyjściowych to krzywa:
+24. _[BJT]_ Hiperbola mocy maksymalnej na charakterystykach wyjściowych to krzywa:
 
    **Odpowiedź:** $U_{CE}\cdot I_C = P_{max}$
 
    Punkt pracy musi leżeć pod nią, bo moc wydzielana w tranzystorze to U_CE · I_C.
 
-21. _[BJT]_ Związek między prądami tranzystora:
+25. _[BJT]_ Związek między prądami tranzystora:
 
    **Odpowiedź:** $I_E = I_C + I_B$
 
    Prąd emitera to suma prądu kolektora i bazy (prawo Kirchhoffa dla tranzystora).
 
-22. _[MOS]_ Dlaczego w obwodzie bramki przy pomiarze charakterystyk MOS nie stosuje się amperomierza?
+26. _[MOS]_ Dlaczego w obwodzie bramki przy pomiarze charakterystyk MOS nie stosuje się amperomierza?
 
    **Odpowiedź:** Bo prąd bramki jest praktycznie zerowy (izolowana bramka)
 
    Bramka jest odizolowana tlenkiem – płyną pA. Mierzymy tylko napięcie U_GS.
 
-23. _[MOS]_ Charakterystyka przejściowa MOSFET-a to:
+27. _[MOS]_ Charakterystyka przejściowa MOSFET-a to:
 
    **Odpowiedź:** $I_D = f(U_{GS})$ przy $U_{DS}$ = const
 
    Przejściowa (przenoszenia) wiąże wejście (U_GS) z wyjściem (I_D). Dla wzbogacanego zaczyna się od U_TH i jest parabolą.
 
-24. _[MOS]_ MOS kanał n wzbogacany: $U_{GS} = 4$ V, $U_{TH} = 2$ V, $U_{DS} = 1$ V. Zakres pracy:
+28. _[MOS]_ MOS kanał n wzbogacany: $U_{GS} = 4$ V, $U_{TH} = 2$ V, $U_{DS} = 1$ V. Zakres pracy:
 
    **Odpowiedź:** liniowy (triodowy)
 
    $U_{GS} > U_{TH}$, ale $U_{DS} = 1 < U_{GS} - U_{TH} = 2$ V → zakres liniowy (triodowy).
 
-25. _[MOS]_ MOS kanał n wzbogacany: $U_{GS} = 4$ V, $U_{TH} = 2$ V, $U_{DS} = 5$ V. Zakres pracy:
+29. _[MOS]_ MOS kanał n wzbogacany: $U_{GS} = 4$ V, $U_{TH} = 2$ V, $U_{DS} = 5$ V. Zakres pracy:
 
    **Odpowiedź:** nasycenie (pentodowy)
 
    $U_{DS} = 5 \ge U_{GS} - U_{TH} = 2$ V → nasycenie, $I_D = K(U_{GS} - U_{TH})^2$.
 
-26. _[MOS]_ W którym zakresie MOSFET pracuje jako wzmacniacz?
+30. _[MOS]_ W którym zakresie MOSFET pracuje jako wzmacniacz?
 
    **Odpowiedź:** nasycenia (pentodowym)
 
    W nasyceniu I_D zależy prawie tylko od U_GS – tranzystor jest źródłem prądu sterowanym napięciem. Uwaga: odwrotnie niż w BJT!
 
-27. _[MOS]_ Włączony klucz MOS (głęboki zakres liniowy) zachowuje się jak:
+31. _[MOS]_ Włączony klucz MOS (głęboki zakres liniowy) zachowuje się jak:
 
    **Odpowiedź:** mały rezystor R_DS(on)
 
    Przy małym U_DS kanał to rezystor $R_{DS} = 1/[2K(U_{GS}-U_{TH})]$.
 
-28. _[MOS]_ Tranzystor MOS zubażany (normalnie włączony) przewodzi przy $U_{GS} = 0$?
+32. _[MOS]_ Tranzystor MOS zubażany (normalnie włączony) przewodzi przy $U_{GS} = 0$?
 
    **Odpowiedź:** Tak – kanał istnieje bez napięcia bramki
 
    Zubażany ma wbudowany kanał; zamyka go napięcie ujemne (dla kanału n). Wzbogacany potrzebuje U_GS > U_TH.
 
-29. _[MOS]_ Transkonduktancja MOSFET-a w nasyceniu wynosi:
+33. _[MOS]_ Transkonduktancja MOSFET-a w nasyceniu wynosi:
 
    **Odpowiedź:** $g_m = 2K(U_{GS} - U_{TH})$
 
    $g_m = dI_D/dU_{GS} = 2K(U_{GS}-U_{TH}) = 2\sqrt{KI_D}$. Wzór $I_C/U_T$ jest dla BJT.
 
-30. _[MOS]_ Na co szczególnie uważać przy pracy z tranzystorami MOS w laboratorium?
+34. _[MOS]_ Na co szczególnie uważać przy pracy z tranzystorami MOS w laboratorium?
 
    **Odpowiedź:** Na ładunki elektrostatyczne – mogą przebić tlenek bramki
 
    Warstwa SiO₂ jest bardzo cienka; ESD łatwo ją przebija. Nie dotykać wyprowadzeń, bramka nigdy „w powietrzu”.
 
-31. _[MOS]_ Typowe zastosowanie MOSFET-ów w technice cyfrowej to:
+35. _[MOS]_ Typowe zastosowanie MOSFET-ów w technice cyfrowej to:
 
    **Odpowiedź:** bramki CMOS (para nMOS + pMOS)
 
    Inwerter CMOS: jeden tranzystor zawsze zatkany, więc w spoczynku prawie nie pobiera prądu.
 
-32. _[wzm. różnicowy]_ Napięcie różnicowe i sumacyjne wzmacniacza różnicowego to:
+36. _[wzm. różnicowy]_ Napięcie różnicowe i sumacyjne wzmacniacza różnicowego to:
 
    **Odpowiedź:** $U_d = U_1 - U_2$, $U_s = (U_1 + U_2)/2$
 
    Każdą parę napięć wejściowych da się rozłożyć na część różnicową (użyteczną) i wspólną (zwykle zakłócenie).
 
-33. _[wzm. różnicowy]_ Czym zasila się połączone emitery wzmacniacza różnicowego, by uzyskać duży CMRR?
+37. _[wzm. różnicowy]_ Czym zasila się połączone emitery wzmacniacza różnicowego, by uzyskać duży CMRR?
 
    **Odpowiedź:** Źródłem prądowym (duża rezystancja wewnętrzna)
 
    $K_s \approx R_C/(2R_E)$ – im większa rezystancja źródła prądowego R_E, tym mniejsze K_s i większy CMRR.
 
-34. _[wzm. różnicowy]_ Gdy na oba wejścia podamy ten sam sygnał (wspólny), to w idealnym wzmacniaczu różnicowym:
+38. _[wzm. różnicowy]_ Gdy na oba wejścia podamy ten sam sygnał (wspólny), to w idealnym wzmacniaczu różnicowym:
 
    **Odpowiedź:** prądy kolektorów prawie się nie zmieniają, wyjście ≈ 0
 
    Źródło prądowe trzyma stałą sumę prądów, a symetria – ich równy podział. Sygnał wspólny jest tłumiony.
 
-35. _[wzm. różnicowy]_ Napięcia na kolektorach T_1 i T_2 przy sygnale różnicowym zmieniają się:
+39. _[wzm. różnicowy]_ Napięcia na kolektorach T_1 i T_2 przy sygnale różnicowym zmieniają się:
 
    **Odpowiedź:** w przeciwfazie
 
    Prąd ubywa w jednej gałęzi i przybywa w drugiej – napięcia kolektorów zmieniają się w przeciwnych kierunkach.
 
-36. _[wzm. różnicowy]_ Wzmocnienie różnicowe dla wyjścia NIESYMETRYCZNEGO (z jednego kolektora) wynosi:
+40. _[wzm. różnicowy]_ Wzmocnienie różnicowe dla wyjścia NIESYMETRYCZNEGO (z jednego kolektora) wynosi:
 
    **Odpowiedź:** $g_m R_C / 2$
 
    Na każde wejście „przypada” połowa U_d. Wyjście symetryczne (między kolektorami) daje dwa razy więcej: $g_m R_C$.
 
-37. _[wzm. różnicowy]_ CMRR to:
+41. _[wzm. różnicowy]_ CMRR to:
 
    **Odpowiedź:** stosunek wzmocnienia różnicowego do sumacyjnego
 
    $\mathrm{CMRR} = |K_r/K_s|$, w dB: $20\log|K_r/K_s|$. Mówi, ile razy lepiej wzmacniana jest różnica niż sygnał wspólny.
 
-38. _[wzm. różnicowy]_ CMRR = 1000. Ile to decybeli?
+42. _[wzm. różnicowy]_ CMRR = 1000. Ile to decybeli?
 
    **Odpowiedź:** 60 dB
 
    $20\log 1000 = 20\cdot 3 = 60$ dB.
 
-39. _[wzm. różnicowy]_ Przy jakim napięciu różnicowym para różnicowa (bez rezystorów emiterowych) przestaje pracować liniowo?
+43. _[wzm. różnicowy]_ Przy jakim napięciu różnicowym para różnicowa (bez rezystorów emiterowych) przestaje pracować liniowo?
 
    **Odpowiedź:** już od kilkudziesięciu mV, przy ~100 mV cały prąd płynie przez jeden tranzystor
 
    Prądy dzielą się jak $1/(1 + e^{-U_d/U_T})$ – zakres liniowy to ok. ±2U_T (±50 mV).
 
-40. _[wzm. różnicowy]_ Gdzie typowo stosuje się wzmacniacz różnicowy?
+44. _[wzm. różnicowy]_ Gdzie typowo stosuje się wzmacniacz różnicowy?
 
    **Odpowiedź:** jako stopień wejściowy wzmacniacza operacyjnego
 
    Stąd wejścia (+) i (−) wzmacniacza operacyjnego. Też: wzmacniacze pomiarowe, komparatory, ECL, transmisja różnicowa.
 
-41. _[wzm. różnicowy]_ Dlaczego oba tranzystory pary różnicowej powinny być identyczne (najlepiej w jednym układzie scalonym)?
+45. _[wzm. różnicowy]_ Dlaczego oba tranzystory pary różnicowej powinny być identyczne (najlepiej w jednym układzie scalonym)?
 
    **Odpowiedź:** Dla symetrii – mały offset i kompensacja dryftu temperaturowego
 
    Niedopasowanie daje napięcie niezrównoważenia, a ta sama temperatura sprawia, że zmiany U_BE się znoszą.
 
-42. _[wzm. operacyjny]_ Wzmocnienie wzmacniacza odwracającego to:
+46. _[wzm. operacyjny]_ Wzmocnienie wzmacniacza odwracającego to:
 
    **Odpowiedź:** $-R_2/R_1$
 
    Masa pozorna na wejściu (−): $I = U_{we}/R_1$, $U_{wy} = -IR_2$.
 
-43. _[wzm. operacyjny]_ Wzmocnienie wzmacniacza nieodwracającego to:
+47. _[wzm. operacyjny]_ Wzmocnienie wzmacniacza nieodwracającego to:
 
    **Odpowiedź:** $1 + R_2/R_1$
 
    Dzielnik z wyjścia na (−): $U_{we} = U_{wy}R_1/(R_1 + R_2)$ → $K = 1 + R_2/R_1$.
 
-44. _[wzm. operacyjny]_ Rezystancja wejściowa wzmacniacza odwracającego wynosi:
+48. _[wzm. operacyjny]_ Rezystancja wejściowa wzmacniacza odwracającego wynosi:
 
    **Odpowiedź:** $R_1$
 
    Wejście (−) to masa pozorna, więc źródło „widzi” tylko R_1. Nieodwracający ma R_we ≈ ∞.
 
-45. _[wzm. operacyjny]_ Do czego służy wtórnik napięciowy (K = 1)?
+49. _[wzm. operacyjny]_ Do czego służy wtórnik napięciowy (K = 1)?
 
    **Odpowiedź:** Do separacji (buforowania) – duża R_we, mała R_wy
 
    Nie obciąża źródła i może zasilić małe obciążenie – dopasowanie impedancji.
 
-46. _[wzm. operacyjny]_ Zasada „zwarcia wirtualnego” mówi, że przy ujemnym sprzężeniu zwrotnym:
+50. _[wzm. operacyjny]_ Zasada „zwarcia wirtualnego” mówi, że przy ujemnym sprzężeniu zwrotnym:
 
    **Odpowiedź:** $U_+ = U_-$
 
    Przy ogromnym A wystarczy mikroskopijne U_d – wyjście ustawia się tak, by napięcia wejść były równe.
 
-47. _[wzm. operacyjny]_ Jaki element jest w pętli sprzężenia zwrotnego integratora?
+51. _[wzm. operacyjny]_ Jaki element jest w pętli sprzężenia zwrotnego integratora?
 
    **Odpowiedź:** kondensator
 
    Prąd $U_{we}/R$ ładuje C, więc $U_{wy} = -\frac{1}{RC}\int U_{we}dt$. Prostokąt → trójkąt.
 
-48. _[wzm. operacyjny]_ Wzór na napięcie wyjściowe sumatora odwracającego:
+52. _[wzm. operacyjny]_ Wzór na napięcie wyjściowe sumatora odwracającego:
 
    **Odpowiedź:** $U_{wy} = -R_f(U_1/R_1 + U_2/R_2)$
 
    Prądy z wejść sumują się w masie pozornej i płyną przez R_f.
 
-49. _[wzm. operacyjny]_ Pole wzmocnienia GBW = 1 MHz, wzmacniacz ma K = 100. Pasmo wynosi ok.:
+53. _[wzm. operacyjny]_ Pole wzmocnienia GBW = 1 MHz, wzmacniacz ma K = 100. Pasmo wynosi ok.:
 
    **Odpowiedź:** 10 kHz
 
    $f_g \approx GBW/K = 1\ \mathrm{MHz}/100 = 10$ kHz.
 
-50. _[wzm. operacyjny]_ Parametr SR (slew rate) wzmacniacza operacyjnego to:
+54. _[wzm. operacyjny]_ Parametr SR (slew rate) wzmacniacza operacyjnego to:
 
    **Odpowiedź:** maksymalna szybkość zmian napięcia wyjściowego [V/μs]
 
    Ogranicza dużą amplitudę przy wysokiej częstotliwości: $f_{max} = SR/(2\pi U_m)$.
 
-51. _[wzm. operacyjny]_ Który parametr idealnego wzmacniacza operacyjnego jest równy ZERU?
+55. _[wzm. operacyjny]_ Który parametr idealnego wzmacniacza operacyjnego jest równy ZERU?
 
    **Odpowiedź:** rezystancja wyjściowa
 
    Idealny: A, R_we, CMRR, pasmo → ∞; R_wy, U_os, prądy wejść → 0.
 
-52. _[wzm. operacyjny]_ Wzmacniacz operacyjny bez sprzężenia zwrotnego (z otwartą pętlą) pracuje jako:
+56. _[wzm. operacyjny]_ Wzmacniacz operacyjny bez sprzężenia zwrotnego (z otwartą pętlą) pracuje jako:
 
    **Odpowiedź:** komparator – wyjście w nasyceniu ±U_sat
 
    A jest tak duże, że już ułamek mV różnicy nasyca wyjście. Z dodatnim sprzężeniem – przerzutnik Schmitta.
 
-53. _[stabilizator]_ Współczynnik stabilizacji napięciowej stabilizatora to:
+57. _[stabilizator]_ Współczynnik stabilizacji napięciowej stabilizatora to:
 
    **Odpowiedź:** $S_U = \Delta U_{we}/\Delta U_{wy}$ przy stałym prądzie obciążenia
 
    Mówi, ile razy zmiana wejścia jest większa od zmiany wyjścia – im większy, tym lepiej.
 
-54. _[stabilizator]_ Rezystancja wyjściowa stabilizatora $R_{wy} = \Delta U_{wy}/\Delta I_{wy}$ powinna być:
+58. _[stabilizator]_ Rezystancja wyjściowa stabilizatora $R_{wy} = \Delta U_{wy}/\Delta I_{wy}$ powinna być:
 
    **Odpowiedź:** jak najmniejsza
 
    Mała R_wy = napięcie prawie nie spada przy wzroście obciążenia (dobra stabilizacja obciążeniowa).
 
-55. _[stabilizator]_ Moc tracona w stabilizatorze ciągłym to:
+59. _[stabilizator]_ Moc tracona w stabilizatorze ciągłym to:
 
    **Odpowiedź:** $(U_{we} - U_{wy})\,I_{wy}$
 
    Nadmiar napięcia odkłada się na elemencie regulacyjnym, przez który płynie prąd obciążenia – stąd radiatory.
 
-56. _[stabilizator]_ Sprawność stabilizatora ciągłego (szeregowego) jest w przybliżeniu równa:
+60. _[stabilizator]_ Sprawność stabilizatora ciągłego (szeregowego) jest w przybliżeniu równa:
 
    **Odpowiedź:** $U_{wy}/U_{we}$
 
    Prąd wejściowy ≈ wyjściowy, więc $\eta = P_{wy}/P_{we} \approx U_{wy}/U_{we}$. Np. 5 V z 12 V → ok. 42%.
 
-57. _[stabilizator]_ Jakie napięcie daje stabilizator 7812?
+61. _[stabilizator]_ Jakie napięcie daje stabilizator 7812?
 
    **Odpowiedź:** +12 V
 
    78xx – dodatnie, xx = napięcie. 79xx – ujemne.
 
-58. _[stabilizator]_ Wzór na napięcie wyjściowe LM317:
+62. _[stabilizator]_ Wzór na napięcie wyjściowe LM317:
 
    **Odpowiedź:** $U_{wy} = 1{,}25\ \mathrm{V}(1 + R_2/R_1)$
 
    LM317 utrzymuje 1,25 V na R_1 (między OUT i ADJ); ten prąd płynie też przez R_2.
 
-59. _[stabilizator]_ Jakie bloki ma stabilizator kompensacyjny?
+63. _[stabilizator]_ Jakie bloki ma stabilizator kompensacyjny?
 
    **Odpowiedź:** źródło napięcia odniesienia, dzielnik (próbkowanie), wzmacniacz błędu, element regulacyjny
 
    Pętla ujemnego sprzężenia zwrotnego porównuje próbkę U_wy z U_ref i steruje tranzystorem szeregowym.
 
-60. _[stabilizator]_ Napięcie wyjściowe stabilizatora z tranzystorem (wtórnik) i diodą Zenera U_Z wynosi:
+64. _[stabilizator]_ Napięcie wyjściowe stabilizatora z tranzystorem (wtórnik) i diodą Zenera U_Z wynosi:
 
    **Odpowiedź:** $U_Z - 0{,}7$ V
 
    Emiter jest o U_BE ≈ 0,7 V niżej niż baza, a baza jest na potencjale U_Z.
 
-61. _[stabilizator]_ Co to jest napięcie zapasu (dropout)?
+65. _[stabilizator]_ Co to jest napięcie zapasu (dropout)?
 
    **Odpowiedź:** minimalna różnica U_we − U_wy, przy której stabilizator jeszcze stabilizuje
 
    78xx potrzebuje ok. 2 V zapasu, stabilizatory LDO 0,1–0,5 V.
 
-62. _[stabilizator]_ Jak dobrać rezystor R stabilizatora z diodą Zenera?
+66. _[stabilizator]_ Jak dobrać rezystor R stabilizatora z diodą Zenera?
 
    **Odpowiedź:** $R = (U_{we\,min} - U_Z)/(I_{Z\,min} + I_{L\,max})$
 

@@ -18,10 +18,16 @@ z tego samego silnika obliczeń, którego używa aplikacja (`npm run solutions`)
 | Dział | Plik | Stan |
 |---|---|---|
 | Diody i tranzystory (zaliczenie wykładu) | [diody-tranzystory.md](elektronika/diody-tranzystory.md) | gotowe (20 zadań + 42 pytania z odpowiedziami) |
-| Laboratorium – kolokwium zaliczeniowe | [laboratorium.md](elektronika/laboratorium.md) | gotowe (22 zadania, 19 pytań opisowych, 62 pytania testowe) |
+| Laboratorium – kolokwium zaliczeniowe | [laboratorium.md](elektronika/laboratorium.md) | gotowe (24 zadania, 20 pytań opisowych, 66 pytań testowych) |
 
 ## Technika mikroprocesorowa
 
 | Dział | Plik | Stan |
 |---|---|---|
 | Zaliczenie wykładu (pytania z ZaliczenieTM) | [zaliczenie-tm.md](mikrokontrolery/zaliczenie-tm.md) | gotowe (47 pytań, każde w wersji 2 zdania i 3–4 zdania, listingi asemblera) |
+
+## Metrologia
+
+| Dział | Plik | Stan |
+|---|---|---|
+| Laboratorium – pytania z instrukcji | [laboratorium.md](metrologia/laboratorium.md) | gotowe (33 pytania z 6 ćwiczeń, odpowiedź krótka i długa) |

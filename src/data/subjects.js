@@ -89,6 +89,12 @@ export const SUBJECTS = [
         desc: 'Pytania w stylu zeszłorocznego zaliczenia z odpowiedziami ze slajdów (plan + pełna odpowiedź), zakładka „Zeszły rok”, próbny zestaw 6 pytań, fiszki i wzory.',
         ready: true,
       },
+      {
+        id: 'laboratorium',
+        name: 'Laboratorium – pytania z instrukcji',
+        desc: 'Pytania sprawdzające z instrukcji do ćwiczeń 1a, 1b, 2, 3, 4 i 5: napięcia, prądy, moc i energia. Odpowiedź krótka i długa, zadania policzone krok po kroku, schematy i fiszki.',
+        ready: true,
+      },
     ],
   },
 ]

@@ -8,7 +8,7 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "solutions": "node scripts/export-solutions.mjs && node scripts/export-trojkat.mjs && node scripts/export-elektronika.mjs && node scripts/export-lab-elektronika.mjs && node scripts/export-harmoniczne.mjs && node scripts/export-mikro.mjs && node scripts/export-lab-elektrotechnika.mjs"
+    "solutions": "node scripts/export-solutions.mjs && node scripts/export-trojkat.mjs && node scripts/export-elektronika.mjs && node scripts/export-lab-elektronika.mjs && node scripts/export-harmoniczne.mjs && node scripts/export-mikro.mjs && node scripts/export-lab-elektrotechnika.mjs && node scripts/export-metrologia-lab.mjs"
   },
   "dependencies": {
     "katex": "^0.16.11",

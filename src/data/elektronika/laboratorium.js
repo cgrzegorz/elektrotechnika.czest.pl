@@ -588,6 +588,10 @@ export const QUIZ = [
   { topic: 'dioda', q: 'Jak zmienia się napięcie przewodzenia diody krzemowej, gdy temperatura rośnie (przy stałym prądzie)?', opts: ['Rośnie o ok. 2 mV/K', 'Maleje o ok. 2 mV/K', 'Nie zmienia się', 'Maleje o 0,7 V/K'], a: 1, why: 'Współczynnik temperaturowy ok. −2 mV/K. Prąd wsteczny natomiast podwaja się co ok. 10 K.' },
   { topic: 'dioda', q: 'Rezystancja dynamiczna diody to:', opts: ['$U/I$ w danym punkcie', '$\\Delta U / \\Delta I$ – odwrotność nachylenia charakterystyki', 'zawsze 0,7 Ω', 'rezystancja w kierunku zaporowym'], a: 1, why: 'Dynamiczna (różniczkowa) $r_d = \\Delta U/\\Delta I \\approx nU_T/I$. Statyczna to U/I.' },
   { topic: 'dioda', q: 'Ile wynosi maksymalne napięcie na wyjściu mostka Graetza, jeśli amplituda napięcia wejściowego to U_m?', opts: ['$U_m$', '$U_m - 0{,}7$ V', '$U_m - 1{,}4$ V', '$2U_m$'], a: 2, why: 'W mostku prąd płynie zawsze przez dwie diody szeregowo: 2 · 0,7 V = 1,4 V.' },
+  { topic: 'dioda', q: 'Ile diod w mostku Graetza przewodzi jednocześnie?', opts: ['jedna', 'dwie', 'trzy', 'wszystkie cztery'], a: 1, why: 'W każdej połówce przewodzi jedna para: jedna dioda doprowadza prąd do plusa wyjścia, druga odbiera go z minusa. Pozostałe dwie są spolaryzowane zaporowo.' },
+  { topic: 'dioda', q: 'Co mostek Graetza robi z ujemną połówką sinusoidy?', opts: ['Wycina ją do zera', 'Odwraca ją, więc na wyjściu też jest dodatnia', 'Przepuszcza bez zmian', 'Podwaja jej amplitudę'], a: 1, why: 'Wycina ją prostownik jednopołówkowy. W mostku przewodzi wtedy druga para diod i prąd płynie przez odbiornik w tę samą stronę co poprzednio.' },
+  { topic: 'dioda', q: 'Transformator daje U_sk = 12 V. Jakie jest maksymalne napięcie na wyjściu mostka Graetza z diodami krzemowymi (0,7 V)?', opts: ['10,6 V', '12 V', '15,6 V', '16,3 V'], a: 2, why: '$U_m = \\sqrt{2}\\cdot 12 = 16{,}97$ V, a po odjęciu dwóch diod $16{,}97 - 1{,}4 \\approx 15{,}6$ V. Wynik 10,6 V to brak √2, a 16,3 V to odjęcie tylko jednej diody.' },
+  { topic: 'dioda', q: 'Jaką częstotliwość mają tętnienia na wyjściu mostka Graetza zasilanego z sieci 50 Hz?', opts: ['25 Hz', '50 Hz', '100 Hz', '200 Hz'], a: 2, why: 'Na jeden okres sinusoidy przypadają dwie „górki”, więc 2 · 50 Hz = 100 Hz. W prostowniku jednopołówkowym jest jedna górka na okres, czyli 50 Hz.' },
   { topic: 'dioda', q: 'Który parametr katalogowy oznacza maksymalne napięcie wsteczne diody?', opts: ['U_F', 'I_F', 'U_RRM', 't_rr'], a: 2, why: 'U_RRM – maks. powtarzalne napięcie wsteczne. U_F – napięcie przewodzenia, t_rr – czas wyłączania.' },
   { topic: 'dioda', q: 'Do czego służy dioda włączona równolegle do cewki przekaźnika?', opts: ['Do prostowania', 'Do gaszenia przepięcia przy wyłączaniu cewki', 'Do stabilizacji napięcia', 'Do pomiaru prądu'], a: 1, why: 'Dioda gasząca (zwrotna) zamyka obwód dla prądu cewki po wyłączeniu i chroni tranzystor sterujący przed przepięciem.' },
   { topic: 'dioda', q: 'Jak można obejrzeć charakterystykę diody na oscyloskopie?', opts: ['W trybie X–Y: napięcie diody na X, napięcie z rezystora pomiarowego (∝ prąd) na Y', 'Tylko w trybie Y–t na jednym kanale', 'Nie da się', 'Mierząc częstotliwość'], a: 0, why: 'Oscyloskop mierzy napięcia, więc prąd zamieniamy na napięcie małym rezystorem szeregowym.' },
@@ -677,6 +681,18 @@ export const OPEN = [
     a: [
       { p: '**Parametry:** napięcie przewodzenia U_F, maks. prąd przewodzenia I_F max, maks. napięcie wsteczne U_RRM, prąd wsteczny I_R, moc strat P_max, czas wyłączania t_rr, rezystancja dynamiczna r_d; dla Zenera – U_Z i r_z.' },
       { p: '**Zastosowania:** prostowniki (mostek Graetza), stabilizatory (Zener), ograniczniki i zabezpieczenia przed odwrotną polaryzacją, dioda gasząca przy cewce przekaźnika, detektory AM, LED i fotodiody, warikapy (strojenie), diody Schottky’ego w przetwornicach.' },
+    ],
+  },
+  {
+    topic: 'Dioda', ch: 'lab-dioda',
+    q: 'Narysuj mostek Graetza i wyjaśnij jego działanie. Zaznacz drogę prądu w obu połówkach i narysuj przebieg napięcia wyjściowego.',
+    a: [
+      { schem: { type: 'graetz', p: { half: 1 } } },
+      { schem: { type: 'graetz', p: { half: 2 } } },
+      { p: 'Plus na A: prąd płynie A → D₁ → R → D₄ → B. Plus na B: B → D₂ → R → D₃ → A. Przez R prąd płynie zawsze w tę samą stronę, więc ujemna połówka zostaje odwrócona, a nie wycięta.' },
+      { plot: 'graetz' },
+      { eq: r`U_{wy\,max} = \sqrt{2}\,U_{sk} - 2\cdot 0{,}7\ \mathrm{V}` },
+      { p: 'Odejmujemy dwa spadki, bo prąd przechodzi zawsze przez dwie diody. Tętnienia mają podwójną częstotliwość sieci (100 Hz), dlatego łatwiej je wygładzić kondensatorem.' },
     ],
   },
   {
@@ -895,13 +911,49 @@ export const TASKS = [
     level: 1,
     text: 'Napięcie skuteczne z transformatora wynosi $U_{sk} = 12$ V. Oblicz maksymalne napięcie wyjściowe prostownika jednopołówkowego oraz mostka Graetza (diody krzemowe, 0,7 V).',
     fields: [
-      { k: 'u1', label: 'U_wy max (1-połówkowy)', unit: 'V', ans: 12 * Math.SQRT2 - 0.7 },
-      { k: 'u2', label: 'U_wy max (Graetz)', unit: 'V', ans: 12 * Math.SQRT2 - 1.4, traps: [{ v: 12 * Math.SQRT2 - 0.7, msg: 'W mostku prąd płynie przez DWIE diody naraz.' }] },
+      { k: 'u1', label: 'U_wy max (1-połówkowy)', unit: 'V', ans: 12 * Math.SQRT2 - 0.7, traps: [{ v: 11.3, msg: '12 V to wartość skuteczna. Najpierw policz amplitudę: √2 · 12.' }] },
+      { k: 'u2', label: 'U_wy max (Graetz)', unit: 'V', ans: 12 * Math.SQRT2 - 1.4, traps: [{ v: 12 * Math.SQRT2 - 0.7, msg: 'W mostku prąd płynie przez DWIE diody naraz.' }, { v: 10.6, msg: '12 V to wartość skuteczna. Najpierw policz amplitudę: √2 · 12.' }] },
     ],
     hints: ['Amplituda U_m = √2 · U_sk.', 'Mostek: dwie diody w drodze prądu.'],
     steps: [
       { t: 'Amplituda', eq: [r`U_m = \sqrt2\cdot 12 = ${t(12 * Math.SQRT2)}\ \mathrm{V}`] },
-      { t: 'Wyniki', eq: [r`U_{wy\,max} = ${t(12 * Math.SQRT2)} - 0{,}7 = ${t(12 * Math.SQRT2 - 0.7)}\ \mathrm{V}`, r`U_{wy\,max} = ${t(12 * Math.SQRT2)} - 1{,}4 = ${t(12 * Math.SQRT2 - 1.4)}\ \mathrm{V}`] },
+      { t: 'Prostownik jednopołówkowy', eq: [r`U_{wy\,max} = ${t(12 * Math.SQRT2)} - 0{,}7 = ${t(12 * Math.SQRT2 - 0.7)}\ \mathrm{V}`], s: 'Na drodze prądu jest jedna dioda.' },
+      { t: 'Mostek Graetza', eq: [r`U_{wy\,max} = ${t(12 * Math.SQRT2)} - 2\cdot 0{,}7 = ${t(12 * Math.SQRT2 - 1.4)}\ \mathrm{V}`], s: 'Na drodze prądu są dwie diody: jedna przed odbiornikiem, druga za nim.' },
+    ],
+  },
+  {
+    id: 'ld4',
+    title: 'Mostek Graetza – którędy płynie prąd',
+    topic: 'Dioda',
+    level: 1,
+    schem: { type: 'graetz', p: {} },
+    text: 'W pewnej chwili napięcie wejściowe mostka wynosi 10 V, a **plus jest na zacisku B**. Diody są krzemowe (0,7 V), $R = 430$ Ω. Które diody przewodzą, jakie jest napięcie na R i jaki płynie prąd?',
+    fields: [
+      { k: 'd', label: 'przewodzą', choice: ['D₁ i D₂', 'D₁ i D₄', 'D₂ i D₃', 'D₃ i D₄'], ans: 'D₂ i D₃' },
+      { k: 'u', label: 'U_wy', unit: 'V', ans: 8.6, traps: [{ v: 9.3, msg: 'Odjęto jedną diodę, a prąd płynie przez dwie.' }, { v: 10, msg: 'Zapomniano o spadkach napięcia na diodach.' }] },
+      { k: 'i', label: 'I', unit: 'mA', ans: 20 },
+    ],
+    hints: ['Wyjdź z zacisku B i idź tylko zgodnie z kierunkiem diod – do plusa wyjścia.', 'Z minusa wyjścia prąd musi wrócić do zacisku A.', 'Na rezystorze zostaje napięcie wejściowe minus dwie diody.'],
+    steps: [
+      { t: 'Droga prądu', s: 'B → D₂ → R → D₃ → A. Diody D₁ i D₄ są spolaryzowane zaporowo.' },
+      { t: 'Napięcie na R', eq: [r`U_{wy} = 10 - 2\cdot 0{,}7 = 8{,}6\ \mathrm{V}`] },
+      { t: 'Prąd', eq: [r`I = \frac{U_{wy}}{R} = \frac{8{,}6\ \mathrm{V}}{430\ \Omega} = 20\ \mathrm{mA}`] },
+    ],
+  },
+  {
+    id: 'ld5',
+    title: 'Dobór transformatora do mostka Graetza',
+    topic: 'Dioda',
+    level: 2,
+    text: 'Na wyjściu mostka Graetza (diody krzemowe, 0,7 V) napięcie ma osiągać w szczycie 15 V. Jaka musi być amplituda $U_m$ i wartość skuteczna $U_{sk}$ napięcia z transformatora?',
+    fields: [
+      { k: 'um', label: 'U_m', unit: 'V', ans: 16.4, traps: [{ v: 15.7, msg: 'Doliczono jedną diodę, a w mostku są dwie na drodze prądu.' }, { v: 13.6, msg: 'Diody zabierają napięcie, więc transformator musi dać WIĘCEJ niż 15 V.' }] },
+      { k: 'us', label: 'U_sk', unit: 'V', ans: 16.4 / Math.SQRT2, traps: [{ v: 15 / Math.SQRT2, msg: 'Pominięto spadki napięcia na diodach.' }, { v: 16.4 * Math.SQRT2, msg: 'Wartość skuteczna jest MNIEJSZA od amplitudy – trzeba podzielić przez √2.' }] },
+    ],
+    hints: ['To zadanie z mostka liczone od końca: do napięcia wyjściowego dodaj spadki na diodach.', 'U_sk = U_m / √2.'],
+    steps: [
+      { t: 'Amplituda', eq: [r`U_m = U_{wy\,max} + 2\cdot 0{,}7 = 15 + 1{,}4 = 16{,}4\ \mathrm{V}`] },
+      { t: 'Wartość skuteczna', eq: [r`U_{sk} = \frac{U_m}{\sqrt{2}} = \frac{16{,}4}{\sqrt{2}} = ${t(16.4 / Math.SQRT2)}\ \mathrm{V}`] },
     ],
   },
   {

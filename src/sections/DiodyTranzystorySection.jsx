@@ -358,7 +358,7 @@ const parseNum = (s) => {
 function checkField(f, val) {
   if (f.choice) {
     if (!val) return { st: 'empty' }
-    return val === f.ans ? { st: 'ok' } : { st: 'bad', msg: 'To nie ten stan – sprawdź warunki jeszcze raz.' }
+    return val === f.ans ? { st: 'ok' } : { st: 'bad', msg: 'To nie ta odpowiedź – sprawdź warunki jeszcze raz.' }
   }
   const x = parseNum(val)
   if (val === '' || val === undefined) return { st: 'empty' }
